@@ -100,7 +100,7 @@ export class HBCDashboard extends LitElement {
     const battery = d.battery_power !== undefined ? d.battery_power : 0;
     const price = d.current_price !== undefined ? d.current_price : 0;
     const plan = d.plan || [];
-    const export_price = plan.length > 0 ? parseFloat(plan[0]["Export Rate"] || 0) : 0;
+    const export_price = d.current_export_price !== undefined ? d.current_export_price : (plan.length > 0 ? parseFloat(plan[0]["Export Rate"] || 0) : 0);
     const import_today = d.import_today !== undefined ? d.import_today : 0;
     const export_today = d.export_today !== undefined ? d.export_today : 0;
     const state = d.state || "IDLE";

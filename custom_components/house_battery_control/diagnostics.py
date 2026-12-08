@@ -184,8 +184,8 @@ def build_diagnostic_plan_table(
                 "Local Time": dt_util.as_local(start).strftime("%H:%M")
                 if hasattr(start, "strftime")
                 else str(start),
-                "Import Rate": f"{price:.2f}",
-                "Export Rate": f"{export_price:.2f}",
+                "Import Rate": f"{price:.4f}",
+                "Export Rate": f"{export_price:.4f}",
                 "FSM State": state,
                 "Inverter Limit": f"{limit_pct:.0f}%",
                 "Net Grid": f"{net_grid_kw:.2f}",
