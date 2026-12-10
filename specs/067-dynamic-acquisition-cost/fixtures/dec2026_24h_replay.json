@@ -1,0 +1,3653 @@
+{
+  "description": "24-hour 5-minute replay fixture extracted from 2026-12-09 09:30 to 2026-12-10 09:30 (+10:30) for Feature 067 dynamic acquisition cost testing.",
+  "config": {
+    "battery_capacity_kwh": 27.0,
+    "battery_rate_max_kw": 6.3,
+    "inverter_limit_kw": 10.0,
+    "round_trip_efficiency": 0.88,
+    "reserve_soc": 20.0,
+    "export_margin": 0.12,
+    "initial_acquisition_cost": 0.09,
+    "solcast_dec10_kwh": 32.64
+  },
+  "intervals": [
+    {
+      "time": "2026-12-09T09:30:00+10:30",
+      "soc": 29.227,
+      "battery_kw": -1.1,
+      "solar_kw": 2.815,
+      "grid_kw": -0.019,
+      "load_kw": 1.691,
+      "import_price": 0.1491,
+      "export_price": -0.0103,
+      "hbc_state": null
+    },
+    {
+      "time": "2026-12-09T09:35:00+10:30",
+      "soc": 29.533,
+      "battery_kw": -1.14,
+      "solar_kw": 2.882,
+      "grid_kw": 0.036,
+      "load_kw": 1.7913,
+      "import_price": 0.1491,
+      "export_price": -0.0103,
+      "hbc_state": null
+    },
+    {
+      "time": "2026-12-09T09:40:00+10:30",
+      "soc": 29.3761,
+      "battery_kw": 1.39,
+      "solar_kw": 2.934,
+      "grid_kw": -0.023,
+      "load_kw": 4.2795,
+      "import_price": 0.1491,
+      "export_price": -0.0103,
+      "hbc_state": null
+    },
+    {
+      "time": "2026-12-09T09:45:00+10:30",
+      "soc": 29.1211,
+      "battery_kw": -1.12,
+      "solar_kw": 2.968,
+      "grid_kw": 0.019,
+      "load_kw": 1.858,
+      "import_price": 0.1491,
+      "export_price": -0.0103,
+      "hbc_state": null
+    },
+    {
+      "time": "2026-12-09T09:50:00+10:30",
+      "soc": 29.4467,
+      "battery_kw": -1.22,
+      "solar_kw": 3.062,
+      "grid_kw": -0.023,
+      "load_kw": 1.8405,
+      "import_price": 0.1491,
+      "export_price": -0.0103,
+      "hbc_state": null
+    },
+    {
+      "time": "2026-12-09T09:55:00+10:30",
+      "soc": 29.6467,
+      "battery_kw": 0.93,
+      "solar_kw": 3.128,
+      "grid_kw": -0.017,
+      "load_kw": 4.032,
+      "import_price": 0.1491,
+      "export_price": -0.0103,
+      "hbc_state": null
+    },
+    {
+      "time": "2026-12-09T10:00:00+10:30",
+      "soc": 29.3094,
+      "battery_kw": 0.83,
+      "solar_kw": 3.201,
+      "grid_kw": 0.003,
+      "load_kw": 4.0222,
+      "import_price": 0.0566,
+      "export_price": -0.0297,
+      "hbc_state": null
+    },
+    {
+      "time": "2026-12-09T10:05:00+10:30",
+      "soc": 29.4624,
+      "battery_kw": -1.46,
+      "solar_kw": 3.259,
+      "grid_kw": 0.017,
+      "load_kw": 1.8128,
+      "import_price": 0.0139,
+      "export_price": -0.0685,
+      "hbc_state": null
+    },
+    {
+      "time": "2026-12-09T10:10:00+10:30",
+      "soc": 29.8586,
+      "battery_kw": -1.53,
+      "solar_kw": 3.273,
+      "grid_kw": 0.003,
+      "load_kw": 1.786,
+      "import_price": 0.011,
+      "export_price": -0.0711,
+      "hbc_state": null
+    },
+    {
+      "time": "2026-12-09T10:15:00+10:30",
+      "soc": 30.243,
+      "battery_kw": -1.38,
+      "solar_kw": 3.355,
+      "grid_kw": 0.023,
+      "load_kw": 1.9968,
+      "import_price": 0.0244,
+      "export_price": -0.0589,
+      "hbc_state": null
+    },
+    {
+      "time": "2026-12-09T10:20:00+10:30",
+      "soc": 30.2979,
+      "battery_kw": 0.72,
+      "solar_kw": 3.405,
+      "grid_kw": -0.007,
+      "load_kw": 4.1338,
+      "import_price": 0.017,
+      "export_price": -0.0657,
+      "hbc_state": null
+    },
+    {
+      "time": "2026-12-09T10:25:00+10:30",
+      "soc": 30.0547,
+      "battery_kw": 0.49,
+      "solar_kw": 3.458,
+      "grid_kw": 0.004,
+      "load_kw": 3.9668,
+      "import_price": 0.017,
+      "export_price": -0.0657,
+      "hbc_state": null
+    },
+    {
+      "time": "2026-12-09T10:30:00+10:30",
+      "soc": 30.4822,
+      "battery_kw": -1.72,
+      "solar_kw": 3.506,
+      "grid_kw": -0.013,
+      "load_kw": 1.8075,
+      "import_price": 0.0139,
+      "export_price": -0.0685,
+      "hbc_state": null
+    },
+    {
+      "time": "2026-12-09T10:35:00+10:30",
+      "soc": 30.949,
+      "battery_kw": -1.65,
+      "solar_kw": 3.548,
+      "grid_kw": 0.025,
+      "load_kw": 1.909,
+      "import_price": 0.0213,
+      "export_price": -0.0617,
+      "hbc_state": null
+    },
+    {
+      "time": "2026-12-09T10:40:00+10:30",
+      "soc": 31.4275,
+      "battery_kw": -1.77,
+      "solar_kw": 3.582,
+      "grid_kw": 0.005,
+      "load_kw": 1.8413,
+      "import_price": 0.0238,
+      "export_price": -0.0595,
+      "hbc_state": null
+    },
+    {
+      "time": "2026-12-09T10:45:00+10:30",
+      "soc": 32.3964,
+      "battery_kw": -6.29,
+      "solar_kw": 3.597,
+      "grid_kw": 4.478,
+      "load_kw": 1.7788,
+      "import_price": -0.095,
+      "export_price": -0.1675,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T10:50:00+10:30",
+      "soc": 33.9065,
+      "battery_kw": -2.01,
+      "solar_kw": 3.643,
+      "grid_kw": 0.019,
+      "load_kw": 1.6327,
+      "import_price": 0.0349,
+      "export_price": -0.0494,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T10:55:00+10:30",
+      "soc": 34.4518,
+      "battery_kw": -1.84,
+      "solar_kw": 3.696,
+      "grid_kw": 0.026,
+      "load_kw": 1.8275,
+      "import_price": 0.0562,
+      "export_price": -0.03,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T11:00:00+10:30",
+      "soc": 35.4402,
+      "battery_kw": -6.29,
+      "solar_kw": 3.721,
+      "grid_kw": 4.617,
+      "load_kw": 2.008,
+      "import_price": -0.0814,
+      "export_price": -0.1551,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T11:05:00+10:30",
+      "soc": 37.3112,
+      "battery_kw": -6.25,
+      "solar_kw": 3.766,
+      "grid_kw": 4.375,
+      "load_kw": 1.8655,
+      "import_price": -0.0177,
+      "export_price": -0.0972,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T11:10:00+10:30",
+      "soc": 38.3115,
+      "battery_kw": -1.95,
+      "solar_kw": 3.788,
+      "grid_kw": 0.0,
+      "load_kw": 1.838,
+      "import_price": -0.0387,
+      "export_price": -0.1163,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T11:15:00+10:30",
+      "soc": 39.7196,
+      "battery_kw": -6.32,
+      "solar_kw": 3.812,
+      "grid_kw": 6.515,
+      "load_kw": 4.0267,
+      "import_price": -0.095,
+      "export_price": -0.1675,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T11:20:00+10:30",
+      "soc": 41.5749,
+      "battery_kw": -6.31,
+      "solar_kw": 3.855,
+      "grid_kw": 6.444,
+      "load_kw": 4.0085,
+      "import_price": -0.095,
+      "export_price": -0.1675,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T11:25:00+10:30",
+      "soc": 43.4499,
+      "battery_kw": -6.3,
+      "solar_kw": 3.903,
+      "grid_kw": 4.316,
+      "load_kw": 1.8818,
+      "import_price": -0.095,
+      "export_price": -0.1675,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T11:30:00+10:30",
+      "soc": 44.9404,
+      "battery_kw": -2.04,
+      "solar_kw": 3.951,
+      "grid_kw": -0.047,
+      "load_kw": 1.8833,
+      "import_price": -0.0381,
+      "export_price": -0.1157,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T11:35:00+10:30",
+      "soc": 45.5092,
+      "battery_kw": -1.96,
+      "solar_kw": 3.975,
+      "grid_kw": 0.023,
+      "load_kw": 1.9948,
+      "import_price": 0.0139,
+      "export_price": -0.0685,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T11:40:00+10:30",
+      "soc": 46.0701,
+      "battery_kw": -2.14,
+      "solar_kw": 3.983,
+      "grid_kw": -0.02,
+      "load_kw": 1.8687,
+      "import_price": 0.0491,
+      "export_price": -0.0364,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T11:45:00+10:30",
+      "soc": 46.7016,
+      "battery_kw": -2.21,
+      "solar_kw": 3.983,
+      "grid_kw": 0.002,
+      "load_kw": 1.7537,
+      "import_price": 0.0491,
+      "export_price": -0.0364,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T11:50:00+10:30",
+      "soc": 47.341,
+      "battery_kw": -2.23,
+      "solar_kw": 3.997,
+      "grid_kw": -0.017,
+      "load_kw": 1.7563,
+      "import_price": 0.0491,
+      "export_price": -0.0364,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T11:55:00+10:30",
+      "soc": 47.9921,
+      "battery_kw": -2.11,
+      "solar_kw": 4.012,
+      "grid_kw": 0.032,
+      "load_kw": 1.8807,
+      "import_price": 0.0491,
+      "export_price": -0.0364,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T12:00:00+10:30",
+      "soc": 48.6432,
+      "battery_kw": -2.15,
+      "solar_kw": 4.047,
+      "grid_kw": -0.022,
+      "load_kw": 1.8507,
+      "import_price": 0.0491,
+      "export_price": -0.0364,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T12:05:00+10:30",
+      "soc": 49.2904,
+      "battery_kw": -2.33,
+      "solar_kw": 4.028,
+      "grid_kw": 0.019,
+      "load_kw": 1.7292,
+      "import_price": 0.0491,
+      "export_price": -0.0364,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T12:10:00+10:30",
+      "soc": 49.9533,
+      "battery_kw": -2.32,
+      "solar_kw": 4.069,
+      "grid_kw": 0.044,
+      "load_kw": 1.7768,
+      "import_price": 0.0491,
+      "export_price": -0.0364,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T12:15:00+10:30",
+      "soc": 50.6084,
+      "battery_kw": -2.24,
+      "solar_kw": 4.09,
+      "grid_kw": 0.026,
+      "load_kw": 1.8342,
+      "import_price": 0.0491,
+      "export_price": -0.0364,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T12:20:00+10:30",
+      "soc": 51.2242,
+      "battery_kw": -2.16,
+      "solar_kw": 4.109,
+      "grid_kw": -0.028,
+      "load_kw": 1.9503,
+      "import_price": 0.0491,
+      "export_price": -0.0364,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T12:25:00+10:30",
+      "soc": 51.8871,
+      "battery_kw": -2.31,
+      "solar_kw": 4.116,
+      "grid_kw": 0.013,
+      "load_kw": 1.7655,
+      "import_price": 0.0491,
+      "export_price": -0.0364,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T12:30:00+10:30",
+      "soc": 52.9383,
+      "battery_kw": -6.31,
+      "solar_kw": 4.115,
+      "grid_kw": 4.038,
+      "load_kw": 1.86,
+      "import_price": -0.1667,
+      "export_price": -0.2327,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T12:35:00+10:30",
+      "soc": 54.8054,
+      "battery_kw": -6.33,
+      "solar_kw": 4.129,
+      "grid_kw": 3.887,
+      "load_kw": 1.6627,
+      "import_price": -0.129,
+      "export_price": -0.1984,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T12:40:00+10:30",
+      "soc": 56.7039,
+      "battery_kw": -6.3,
+      "solar_kw": 4.132,
+      "grid_kw": 3.865,
+      "load_kw": 1.6687,
+      "import_price": -0.095,
+      "export_price": -0.1675,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T12:45:00+10:30",
+      "soc": 58.622,
+      "battery_kw": -6.3,
+      "solar_kw": 4.113,
+      "grid_kw": 4.008,
+      "load_kw": 1.812,
+      "import_price": -0.095,
+      "export_price": -0.1675,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T12:50:00+10:30",
+      "soc": 60.5126,
+      "battery_kw": -6.32,
+      "solar_kw": 4.145,
+      "grid_kw": 3.976,
+      "load_kw": 1.8128,
+      "import_price": -0.095,
+      "export_price": -0.1675,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T12:55:00+10:30",
+      "soc": 62.4071,
+      "battery_kw": -6.3,
+      "solar_kw": 4.147,
+      "grid_kw": 4.088,
+      "load_kw": 1.95,
+      "import_price": -0.1667,
+      "export_price": -0.2327,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T13:00:00+10:30",
+      "soc": 64.2742,
+      "battery_kw": -6.3,
+      "solar_kw": 4.129,
+      "grid_kw": 4.038,
+      "load_kw": 1.8893,
+      "import_price": -0.1296,
+      "export_price": -0.199,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T13:05:00+10:30",
+      "soc": 66.1727,
+      "battery_kw": -6.29,
+      "solar_kw": 4.124,
+      "grid_kw": 4.011,
+      "load_kw": 1.847,
+      "import_price": -0.1317,
+      "export_price": -0.2008,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T13:10:00+10:30",
+      "soc": 68.0712,
+      "battery_kw": -6.29,
+      "solar_kw": 4.157,
+      "grid_kw": 4.913,
+      "load_kw": 2.7763,
+      "import_price": -0.142,
+      "export_price": -0.2102,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T13:15:00+10:30",
+      "soc": 69.0439,
+      "battery_kw": -6.29,
+      "solar_kw": 4.153,
+      "grid_kw": 3.971,
+      "load_kw": 1.834,
+      "import_price": -0.1544,
+      "export_price": -0.2214,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T13:20:00+10:30",
+      "soc": 71.8524,
+      "battery_kw": -6.29,
+      "solar_kw": 4.159,
+      "grid_kw": 3.969,
+      "load_kw": 1.863,
+      "import_price": -0.142,
+      "export_price": -0.2102,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T13:25:00+10:30",
+      "soc": 73.7391,
+      "battery_kw": -6.32,
+      "solar_kw": 4.166,
+      "grid_kw": 3.851,
+      "load_kw": 1.706,
+      "import_price": -0.1395,
+      "export_price": -0.2079,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T13:30:00+10:30",
+      "soc": 75.6572,
+      "battery_kw": -6.25,
+      "solar_kw": 4.159,
+      "grid_kw": 3.768,
+      "load_kw": 1.665,
+      "import_price": -0.2127,
+      "export_price": -0.2745,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T13:35:00+10:30",
+      "soc": 77.4851,
+      "battery_kw": -6.29,
+      "solar_kw": 4.133,
+      "grid_kw": 4.081,
+      "load_kw": 1.958,
+      "import_price": -0.1544,
+      "export_price": -0.2214,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T13:40:00+10:30",
+      "soc": 79.4698,
+      "battery_kw": -6.32,
+      "solar_kw": 4.137,
+      "grid_kw": 4.095,
+      "load_kw": 1.9223,
+      "import_price": -0.3666,
+      "export_price": -0.4144,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T13:45:00+10:30",
+      "soc": 81.3212,
+      "battery_kw": -6.3,
+      "solar_kw": 4.126,
+      "grid_kw": 4.094,
+      "load_kw": 1.9307,
+      "import_price": -0.3662,
+      "export_price": -0.414,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T13:50:00+10:30",
+      "soc": 83.2315,
+      "battery_kw": -6.29,
+      "solar_kw": 4.099,
+      "grid_kw": 3.926,
+      "load_kw": 1.7143,
+      "import_price": -0.1544,
+      "export_price": -0.2214,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T13:55:00+10:30",
+      "soc": 84.7965,
+      "battery_kw": -2.45,
+      "solar_kw": 4.088,
+      "grid_kw": -0.026,
+      "load_kw": 1.625,
+      "import_price": -0.095,
+      "export_price": -0.1675,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T14:00:00+10:30",
+      "soc": 85.4987,
+      "battery_kw": -2.3,
+      "solar_kw": 4.072,
+      "grid_kw": -0.018,
+      "load_kw": 1.7695,
+      "import_price": -0.0814,
+      "export_price": -0.1551,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T14:05:00+10:30",
+      "soc": 86.1498,
+      "battery_kw": -2.29,
+      "solar_kw": 4.069,
+      "grid_kw": 0.003,
+      "load_kw": 1.7977,
+      "import_price": -0.0455,
+      "export_price": -0.1225,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T14:10:00+10:30",
+      "soc": 86.8166,
+      "battery_kw": -2.28,
+      "solar_kw": 4.054,
+      "grid_kw": -0.002,
+      "load_kw": 1.7745,
+      "import_price": -0.0455,
+      "export_price": -0.1225,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T14:15:00+10:30",
+      "soc": 87.4756,
+      "battery_kw": -2.16,
+      "solar_kw": 4.03,
+      "grid_kw": 0.024,
+      "load_kw": 1.903,
+      "import_price": -0.0468,
+      "export_price": -0.1236,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T14:20:00+10:30",
+      "soc": 88.1346,
+      "battery_kw": -2.27,
+      "solar_kw": 4.006,
+      "grid_kw": 0.069,
+      "load_kw": 1.7652,
+      "import_price": -0.0455,
+      "export_price": -0.1225,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T14:25:00+10:30",
+      "soc": 89.1152,
+      "battery_kw": -6.23,
+      "solar_kw": 3.981,
+      "grid_kw": 4.072,
+      "load_kw": 1.8177,
+      "import_price": -0.1296,
+      "export_price": -0.1989,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T14:30:00+10:30",
+      "soc": 90.9273,
+      "battery_kw": -5.56,
+      "solar_kw": 3.935,
+      "grid_kw": 3.404,
+      "load_kw": 1.8048,
+      "import_price": -0.1428,
+      "export_price": -0.2109,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T14:35:00+10:30",
+      "soc": 92.4728,
+      "battery_kw": -4.93,
+      "solar_kw": 3.887,
+      "grid_kw": 2.817,
+      "load_kw": 1.7905,
+      "import_price": -0.1667,
+      "export_price": -0.2327,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T14:40:00+10:30",
+      "soc": 93.7829,
+      "battery_kw": -2.27,
+      "solar_kw": 3.837,
+      "grid_kw": 0.013,
+      "load_kw": 1.59,
+      "import_price": -0.142,
+      "export_price": -0.2102,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T14:45:00+10:30",
+      "soc": 94.6968,
+      "battery_kw": -4.34,
+      "solar_kw": 3.829,
+      "grid_kw": 2.005,
+      "load_kw": 1.4635,
+      "import_price": -0.1667,
+      "export_price": -0.2327,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T14:50:00+10:30",
+      "soc": 95.9638,
+      "battery_kw": -3.89,
+      "solar_kw": 3.807,
+      "grid_kw": 1.568,
+      "load_kw": 1.4527,
+      "import_price": -0.4483,
+      "export_price": -0.4887,
+      "hbc_state": "CHARGE_GRID"
+    },
+    {
+      "time": "2026-12-09T14:55:00+10:30",
+      "soc": 96.913,
+      "battery_kw": -2.12,
+      "solar_kw": 3.739,
+      "grid_kw": -0.045,
+      "load_kw": 1.6047,
+      "import_price": -0.0468,
+      "export_price": -0.1236,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T15:00:00+10:30",
+      "soc": 97.5092,
+      "battery_kw": -2.02,
+      "solar_kw": 3.693,
+      "grid_kw": -0.004,
+      "load_kw": 1.6478,
+      "import_price": -0.0455,
+      "export_price": -0.1225,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T15:05:00+10:30",
+      "soc": 98.1015,
+      "battery_kw": -2.07,
+      "solar_kw": 3.683,
+      "grid_kw": -0.02,
+      "load_kw": 1.6022,
+      "import_price": -0.0455,
+      "export_price": -0.1225,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T15:10:00+10:30",
+      "soc": 98.7134,
+      "battery_kw": -1.98,
+      "solar_kw": 3.613,
+      "grid_kw": -0.009,
+      "load_kw": 1.6298,
+      "import_price": 0.011,
+      "export_price": -0.0711,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T15:15:00+10:30",
+      "soc": 99.3018,
+      "battery_kw": -2.02,
+      "solar_kw": 3.601,
+      "grid_kw": 0.022,
+      "load_kw": 1.5788,
+      "import_price": -0.0455,
+      "export_price": -0.1225,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T15:20:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.14,
+      "solar_kw": 3.545,
+      "grid_kw": -1.95,
+      "load_kw": 1.4595,
+      "import_price": 0.0148,
+      "export_price": -0.0677,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T15:25:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.11,
+      "solar_kw": 3.491,
+      "grid_kw": -1.916,
+      "load_kw": 1.4692,
+      "import_price": 0.0015,
+      "export_price": -0.0798,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T15:30:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.14,
+      "solar_kw": 3.464,
+      "grid_kw": -1.908,
+      "load_kw": 1.4207,
+      "import_price": 0.003,
+      "export_price": -0.0784,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T15:35:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.15,
+      "solar_kw": 3.422,
+      "grid_kw": -1.967,
+      "load_kw": 1.3233,
+      "import_price": 0.0034,
+      "export_price": -0.078,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T15:40:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.13,
+      "solar_kw": 3.358,
+      "grid_kw": -1.75,
+      "load_kw": 1.478,
+      "import_price": 0.0064,
+      "export_price": -0.0753,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T15:45:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.13,
+      "solar_kw": 3.313,
+      "grid_kw": -1.591,
+      "load_kw": 1.5575,
+      "import_price": 0.0026,
+      "export_price": -0.0787,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T15:50:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.11,
+      "solar_kw": 3.267,
+      "grid_kw": -1.553,
+      "load_kw": 1.5953,
+      "import_price": 0.0063,
+      "export_price": -0.0753,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T15:55:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.13,
+      "solar_kw": 3.203,
+      "grid_kw": -1.605,
+      "load_kw": 1.459,
+      "import_price": 0.002,
+      "export_price": -0.0793,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T16:00:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.12,
+      "solar_kw": 3.148,
+      "grid_kw": -1.691,
+      "load_kw": 1.3208,
+      "import_price": 0.0853,
+      "export_price": -0.0683,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T16:05:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.12,
+      "solar_kw": 3.081,
+      "grid_kw": -1.629,
+      "load_kw": 1.3222,
+      "import_price": 0.0822,
+      "export_price": -0.0711,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T16:10:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.15,
+      "solar_kw": 3.041,
+      "grid_kw": -1.466,
+      "load_kw": 1.4118,
+      "import_price": -0.0846,
+      "export_price": -0.2227,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T16:15:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.16,
+      "solar_kw": 2.958,
+      "grid_kw": -1.463,
+      "load_kw": 1.355,
+      "import_price": 0.0354,
+      "export_price": -0.1136,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T16:20:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.15,
+      "solar_kw": 2.926,
+      "grid_kw": -1.253,
+      "load_kw": 1.543,
+      "import_price": 0.0614,
+      "export_price": -0.09,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T16:25:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.11,
+      "solar_kw": 2.84,
+      "grid_kw": -1.158,
+      "load_kw": 1.586,
+      "import_price": 0.0367,
+      "export_price": -0.1125,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T16:30:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.12,
+      "solar_kw": 2.772,
+      "grid_kw": -1.016,
+      "load_kw": 1.6193,
+      "import_price": 0.0367,
+      "export_price": -0.1125,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T16:35:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.1,
+      "solar_kw": 2.705,
+      "grid_kw": -1.064,
+      "load_kw": 1.534,
+      "import_price": 0.0354,
+      "export_price": -0.1136,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T16:40:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.12,
+      "solar_kw": 2.636,
+      "grid_kw": -0.808,
+      "load_kw": 1.7305,
+      "import_price": 0.0645,
+      "export_price": -0.0872,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T16:45:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.09,
+      "solar_kw": 2.567,
+      "grid_kw": -0.748,
+      "load_kw": 1.6985,
+      "import_price": 0.0645,
+      "export_price": -0.0872,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T16:50:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.06,
+      "solar_kw": 2.484,
+      "grid_kw": -1.545,
+      "load_kw": 0.8423,
+      "import_price": 0.0838,
+      "export_price": -0.0696,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T16:55:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.16,
+      "solar_kw": 2.419,
+      "grid_kw": -1.701,
+      "load_kw": 0.5803,
+      "import_price": 0.0821,
+      "export_price": -0.0712,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T17:00:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.15,
+      "solar_kw": 2.338,
+      "grid_kw": -1.522,
+      "load_kw": 0.6765,
+      "import_price": 0.3668,
+      "export_price": 0.0665,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T17:05:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.17,
+      "solar_kw": 2.264,
+      "grid_kw": -1.191,
+      "load_kw": 0.9297,
+      "import_price": 0.3565,
+      "export_price": 0.0572,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T17:10:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.15,
+      "solar_kw": 2.18,
+      "grid_kw": -1.111,
+      "load_kw": 0.9423,
+      "import_price": 0.3683,
+      "export_price": 0.0679,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T17:15:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.14,
+      "solar_kw": 2.083,
+      "grid_kw": -1.075,
+      "load_kw": 0.902,
+      "import_price": 0.3971,
+      "export_price": 0.0941,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T17:20:00+10:30",
+      "soc": 100.0,
+      "battery_kw": -0.11,
+      "solar_kw": 2.001,
+      "grid_kw": -1.096,
+      "load_kw": 0.7965,
+      "import_price": 0.417,
+      "export_price": 0.1122,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T17:25:00+10:30",
+      "soc": 100.0,
+      "battery_kw": 0.0,
+      "solar_kw": 1.923,
+      "grid_kw": -0.55,
+      "load_kw": 1.373,
+      "import_price": 0.3959,
+      "export_price": 0.093,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T17:30:00+10:30",
+      "soc": 100.0,
+      "battery_kw": 0.92,
+      "solar_kw": 1.566,
+      "grid_kw": -0.006,
+      "load_kw": 2.4773,
+      "import_price": 0.417,
+      "export_price": 0.1122,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T17:35:00+10:30",
+      "soc": 100.0,
+      "battery_kw": 1.17,
+      "solar_kw": 1.244,
+      "grid_kw": 0.039,
+      "load_kw": 2.4415,
+      "import_price": 0.4199,
+      "export_price": 0.1148,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T17:40:00+10:30",
+      "soc": 100.0,
+      "battery_kw": 0.02,
+      "solar_kw": 1.062,
+      "grid_kw": -0.265,
+      "load_kw": 0.5152,
+      "import_price": 0.4277,
+      "export_price": 0.1219,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T17:45:00+10:30",
+      "soc": 100.0,
+      "battery_kw": 1.61,
+      "solar_kw": 0.842,
+      "grid_kw": 0.022,
+      "load_kw": 2.4722,
+      "import_price": 0.4291,
+      "export_price": 0.1232,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T17:50:00+10:30",
+      "soc": 100.0,
+      "battery_kw": 0.6,
+      "solar_kw": 0.303,
+      "grid_kw": -0.004,
+      "load_kw": 0.92,
+      "import_price": 0.4291,
+      "export_price": 0.1232,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T17:55:00+10:30",
+      "soc": 100.0,
+      "battery_kw": 0.74,
+      "solar_kw": 0.147,
+      "grid_kw": -0.019,
+      "load_kw": 0.8792,
+      "import_price": 0.4291,
+      "export_price": 0.1232,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T18:00:00+10:30",
+      "soc": 100.0,
+      "battery_kw": 0.54,
+      "solar_kw": 0.213,
+      "grid_kw": 0.007,
+      "load_kw": 0.7468,
+      "import_price": 0.4326,
+      "export_price": 0.1264,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T18:05:00+10:30",
+      "soc": 97.1366,
+      "battery_kw": 0.58,
+      "solar_kw": 0.208,
+      "grid_kw": -0.022,
+      "load_kw": 0.752,
+      "import_price": 0.4338,
+      "export_price": 0.1275,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T18:10:00+10:30",
+      "soc": 96.8934,
+      "battery_kw": 0.72,
+      "solar_kw": 0.197,
+      "grid_kw": 0.02,
+      "load_kw": 0.9265,
+      "import_price": 0.4337,
+      "export_price": 0.1273,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T18:15:00+10:30",
+      "soc": 96.6188,
+      "battery_kw": 0.72,
+      "solar_kw": 0.183,
+      "grid_kw": -0.014,
+      "load_kw": 0.8892,
+      "import_price": 0.4326,
+      "export_price": 0.1264,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T18:20:00+10:30",
+      "soc": 96.356,
+      "battery_kw": 0.66,
+      "solar_kw": 0.174,
+      "grid_kw": 0.019,
+      "load_kw": 0.8325,
+      "import_price": 0.4316,
+      "export_price": 0.1255,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T18:25:00+10:30",
+      "soc": 96.0932,
+      "battery_kw": 0.67,
+      "solar_kw": 0.165,
+      "grid_kw": 0.002,
+      "load_kw": 0.8343,
+      "import_price": 0.4326,
+      "export_price": 0.1263,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T18:30:00+10:30",
+      "soc": 95.8736,
+      "battery_kw": 0.52,
+      "solar_kw": 0.163,
+      "grid_kw": 0.015,
+      "load_kw": 0.7302,
+      "import_price": 0.4316,
+      "export_price": 0.1255,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T18:35:00+10:30",
+      "soc": 95.6421,
+      "battery_kw": 0.67,
+      "solar_kw": 0.161,
+      "grid_kw": 0.0,
+      "load_kw": 0.8233,
+      "import_price": 0.4316,
+      "export_price": 0.1255,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T18:40:00+10:30",
+      "soc": 95.3715,
+      "battery_kw": 0.7,
+      "solar_kw": 0.159,
+      "grid_kw": -0.009,
+      "load_kw": 0.8475,
+      "import_price": 0.4338,
+      "export_price": 0.1275,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T18:45:00+10:30",
+      "soc": 95.1087,
+      "battery_kw": 0.56,
+      "solar_kw": 0.155,
+      "grid_kw": -0.01,
+      "load_kw": 0.7225,
+      "import_price": 0.4325,
+      "export_price": 0.1263,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T18:50:00+10:30",
+      "soc": 94.893,
+      "battery_kw": 0.53,
+      "solar_kw": 0.144,
+      "grid_kw": 0.04,
+      "load_kw": 0.6725,
+      "import_price": 0.4304,
+      "export_price": 0.1243,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T18:55:00+10:30",
+      "soc": 94.6772,
+      "battery_kw": 0.52,
+      "solar_kw": 0.136,
+      "grid_kw": -0.026,
+      "load_kw": 0.655,
+      "import_price": 0.4338,
+      "export_price": 0.1275,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T19:00:00+10:30",
+      "soc": 94.4458,
+      "battery_kw": 0.56,
+      "solar_kw": 0.126,
+      "grid_kw": 0.004,
+      "load_kw": 0.682,
+      "import_price": 0.4376,
+      "export_price": 0.1309,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T19:05:00+10:30",
+      "soc": 94.2183,
+      "battery_kw": 0.58,
+      "solar_kw": 0.122,
+      "grid_kw": 0.0,
+      "load_kw": 0.6923,
+      "import_price": 0.4885,
+      "export_price": 0.1772,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T19:10:00+10:30",
+      "soc": 93.9869,
+      "battery_kw": 0.63,
+      "solar_kw": 0.117,
+      "grid_kw": 0.0,
+      "load_kw": 0.7418,
+      "import_price": 0.5133,
+      "export_price": 0.1997,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T19:15:00+10:30",
+      "soc": 93.7398,
+      "battery_kw": 0.7,
+      "solar_kw": 0.109,
+      "grid_kw": 0.01,
+      "load_kw": 0.8355,
+      "import_price": 0.4885,
+      "export_price": 0.1772,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T19:20:00+10:30",
+      "soc": 93.4573,
+      "battery_kw": 0.73,
+      "solar_kw": 0.101,
+      "grid_kw": 0.017,
+      "load_kw": 0.8343,
+      "import_price": 0.5133,
+      "export_price": 0.1997,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T19:25:00+10:30",
+      "soc": 93.171,
+      "battery_kw": 0.72,
+      "solar_kw": 0.093,
+      "grid_kw": 0.007,
+      "load_kw": 0.833,
+      "import_price": 0.4421,
+      "export_price": 0.135,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T19:30:00+10:30",
+      "soc": 92.916,
+      "battery_kw": 0.58,
+      "solar_kw": 0.087,
+      "grid_kw": 0.002,
+      "load_kw": 0.674,
+      "import_price": 0.4417,
+      "export_price": 0.1347,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T19:35:00+10:30",
+      "soc": 92.6415,
+      "battery_kw": 0.75,
+      "solar_kw": 0.078,
+      "grid_kw": -0.025,
+      "load_kw": 0.815,
+      "import_price": 0.4675,
+      "export_price": 0.1581,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T19:40:00+10:30",
+      "soc": 92.3787,
+      "battery_kw": 0.63,
+      "solar_kw": 0.068,
+      "grid_kw": -0.016,
+      "load_kw": 0.7125,
+      "import_price": 0.4417,
+      "export_price": 0.1346,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T19:45:00+10:30",
+      "soc": 92.1276,
+      "battery_kw": 0.65,
+      "solar_kw": 0.061,
+      "grid_kw": -0.03,
+      "load_kw": 0.7143,
+      "import_price": 0.4565,
+      "export_price": 0.1481,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T19:50:00+10:30",
+      "soc": 91.9943,
+      "battery_kw": 0.82,
+      "solar_kw": 0.0,
+      "grid_kw": 0.0,
+      "load_kw": 0.82,
+      "import_price": 0.4429,
+      "export_price": 0.1357,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T19:55:00+10:30",
+      "soc": 91.5471,
+      "battery_kw": 0.78,
+      "solar_kw": 0.043,
+      "grid_kw": -0.009,
+      "load_kw": 0.8067,
+      "import_price": 0.4412,
+      "export_price": 0.1342,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T20:00:00+10:30",
+      "soc": 91.2372,
+      "battery_kw": 0.91,
+      "solar_kw": 0.03,
+      "grid_kw": -0.042,
+      "load_kw": 0.9075,
+      "import_price": 0.4434,
+      "export_price": 0.1361,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T20:05:00+10:30",
+      "soc": 90.9156,
+      "battery_kw": 0.84,
+      "solar_kw": 0.02,
+      "grid_kw": -0.025,
+      "load_kw": 0.8762,
+      "import_price": 0.4881,
+      "export_price": 0.1768,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T20:10:00+10:30",
+      "soc": 90.6136,
+      "battery_kw": 0.62,
+      "solar_kw": 0.01,
+      "grid_kw": 0.02,
+      "load_kw": 0.654,
+      "import_price": 0.4748,
+      "export_price": 0.1647,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T20:15:00+10:30",
+      "soc": 90.3586,
+      "battery_kw": 0.6,
+      "solar_kw": 0.001,
+      "grid_kw": 0.004,
+      "load_kw": 0.6042,
+      "import_price": 0.4503,
+      "export_price": 0.1424,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T20:20:00+10:30",
+      "soc": 90.0958,
+      "battery_kw": 0.81,
+      "solar_kw": -0.003,
+      "grid_kw": -0.018,
+      "load_kw": 0.7915,
+      "import_price": 0.4959,
+      "export_price": 0.1839,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T20:25:00+10:30",
+      "soc": 89.8055,
+      "battery_kw": 0.76,
+      "solar_kw": -0.009,
+      "grid_kw": 0.02,
+      "load_kw": 0.774,
+      "import_price": 0.5038,
+      "export_price": 0.1911,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T20:30:00+10:30",
+      "soc": 89.4917,
+      "battery_kw": 0.81,
+      "solar_kw": -0.009,
+      "grid_kw": 0.047,
+      "load_kw": 0.8217,
+      "import_price": 0.506,
+      "export_price": 0.1931,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T20:35:00+10:30",
+      "soc": 89.1975,
+      "battery_kw": 0.7,
+      "solar_kw": -0.001,
+      "grid_kw": 0.009,
+      "load_kw": 0.6933,
+      "import_price": 0.5039,
+      "export_price": 0.1912,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T20:40:00+10:30",
+      "soc": 88.919,
+      "battery_kw": 0.89,
+      "solar_kw": -0.001,
+      "grid_kw": -0.049,
+      "load_kw": 0.8397,
+      "import_price": 0.5004,
+      "export_price": 0.188,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T20:45:00+10:30",
+      "soc": 88.6053,
+      "battery_kw": 0.86,
+      "solar_kw": -0.001,
+      "grid_kw": 0.023,
+      "load_kw": 0.8598,
+      "import_price": 0.4999,
+      "export_price": 0.1875,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T20:50:00+10:30",
+      "soc": 88.2875,
+      "battery_kw": 0.81,
+      "solar_kw": -0.001,
+      "grid_kw": 0.037,
+      "load_kw": 0.843,
+      "import_price": 0.4975,
+      "export_price": 0.1853,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T20:55:00+10:30",
+      "soc": 87.962,
+      "battery_kw": 0.89,
+      "solar_kw": -0.001,
+      "grid_kw": 0.033,
+      "load_kw": 0.9045,
+      "import_price": 0.4978,
+      "export_price": 0.1856,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T21:00:00+10:30",
+      "soc": 87.605,
+      "battery_kw": 1.03,
+      "solar_kw": -0.001,
+      "grid_kw": -0.002,
+      "load_kw": 1.017,
+      "import_price": 0.221,
+      "export_price": 0.0551,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T21:05:00+10:30",
+      "soc": 87.2481,
+      "battery_kw": 0.92,
+      "solar_kw": -0.001,
+      "grid_kw": -0.015,
+      "load_kw": 0.8912,
+      "import_price": 0.233,
+      "export_price": 0.066,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T21:10:00+10:30",
+      "soc": 86.9147,
+      "battery_kw": 0.84,
+      "solar_kw": -0.001,
+      "grid_kw": -0.026,
+      "load_kw": 0.853,
+      "import_price": 0.2334,
+      "export_price": 0.0664,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T21:15:00+10:30",
+      "soc": 86.6126,
+      "battery_kw": 0.92,
+      "solar_kw": -0.001,
+      "grid_kw": -0.018,
+      "load_kw": 0.8902,
+      "import_price": 0.2464,
+      "export_price": 0.0782,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T21:20:00+10:30",
+      "soc": 86.2832,
+      "battery_kw": 0.87,
+      "solar_kw": -0.001,
+      "grid_kw": 0.0,
+      "load_kw": 0.865,
+      "import_price": 0.2294,
+      "export_price": 0.0627,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T21:25:00+10:30",
+      "soc": 85.9615,
+      "battery_kw": 0.89,
+      "solar_kw": -0.001,
+      "grid_kw": -0.015,
+      "load_kw": 0.8772,
+      "import_price": 0.2251,
+      "export_price": 0.0589,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T21:30:00+10:30",
+      "soc": 85.6595,
+      "battery_kw": 0.77,
+      "solar_kw": -0.001,
+      "grid_kw": -0.012,
+      "load_kw": 0.74,
+      "import_price": 0.2328,
+      "export_price": 0.0659,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T21:35:00+10:30",
+      "soc": 85.5222,
+      "battery_kw": 0.75,
+      "solar_kw": 0.0,
+      "grid_kw": 0.0,
+      "load_kw": 0.75,
+      "import_price": 0.2293,
+      "export_price": 0.0626,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T21:40:00+10:30",
+      "soc": 85.0633,
+      "battery_kw": 0.89,
+      "solar_kw": -0.001,
+      "grid_kw": -0.019,
+      "load_kw": 0.8765,
+      "import_price": 0.2298,
+      "export_price": 0.0631,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T21:45:00+10:30",
+      "soc": 84.6906,
+      "battery_kw": 1.02,
+      "solar_kw": -0.001,
+      "grid_kw": -0.008,
+      "load_kw": 1.0152,
+      "import_price": 0.2269,
+      "export_price": 0.0605,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T21:50:00+10:30",
+      "soc": 84.3141,
+      "battery_kw": 1.04,
+      "solar_kw": -0.001,
+      "grid_kw": -0.053,
+      "load_kw": 1.054,
+      "import_price": 0.2291,
+      "export_price": 0.0625,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T21:55:00+10:30",
+      "soc": 83.9807,
+      "battery_kw": 0.83,
+      "solar_kw": -0.001,
+      "grid_kw": -0.015,
+      "load_kw": 0.792,
+      "import_price": 0.2293,
+      "export_price": 0.0627,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T22:00:00+10:30",
+      "soc": 83.6786,
+      "battery_kw": 0.77,
+      "solar_kw": -0.001,
+      "grid_kw": 0.015,
+      "load_kw": 0.777,
+      "import_price": 0.233,
+      "export_price": 0.066,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T22:05:00+10:30",
+      "soc": 83.3962,
+      "battery_kw": 0.96,
+      "solar_kw": -0.001,
+      "grid_kw": -0.041,
+      "load_kw": 0.9397,
+      "import_price": 0.233,
+      "export_price": 0.066,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T22:10:00+10:30",
+      "soc": 83.0667,
+      "battery_kw": 0.85,
+      "solar_kw": -0.001,
+      "grid_kw": 0.0,
+      "load_kw": 0.8568,
+      "import_price": 0.2426,
+      "export_price": 0.0748,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T22:15:00+10:30",
+      "soc": 82.7843,
+      "battery_kw": 0.62,
+      "solar_kw": -0.001,
+      "grid_kw": 0.0,
+      "load_kw": 0.6422,
+      "import_price": 0.2406,
+      "export_price": 0.0729,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T22:20:00+10:30",
+      "soc": 82.5333,
+      "battery_kw": 0.57,
+      "solar_kw": -0.001,
+      "grid_kw": 0.011,
+      "load_kw": 0.5777,
+      "import_price": 0.2264,
+      "export_price": 0.06,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T22:25:00+10:30",
+      "soc": 82.2979,
+      "battery_kw": 0.61,
+      "solar_kw": -0.001,
+      "grid_kw": -0.007,
+      "load_kw": 0.6178,
+      "import_price": 0.2222,
+      "export_price": 0.0562,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T22:30:00+10:30",
+      "soc": 82.0037,
+      "battery_kw": 0.79,
+      "solar_kw": -0.001,
+      "grid_kw": 0.016,
+      "load_kw": 0.797,
+      "import_price": 0.2329,
+      "export_price": 0.0659,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T22:35:00+10:30",
+      "soc": 81.7135,
+      "battery_kw": 0.66,
+      "solar_kw": -0.001,
+      "grid_kw": 0.011,
+      "load_kw": 0.679,
+      "import_price": 0.2329,
+      "export_price": 0.0659,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T22:40:00+10:30",
+      "soc": 81.4585,
+      "battery_kw": 0.66,
+      "solar_kw": -0.001,
+      "grid_kw": -0.023,
+      "load_kw": 0.648,
+      "import_price": 0.2472,
+      "export_price": 0.0789,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T22:45:00+10:30",
+      "soc": 81.2153,
+      "battery_kw": 0.59,
+      "solar_kw": -0.001,
+      "grid_kw": -0.015,
+      "load_kw": 0.59,
+      "import_price": 0.2253,
+      "export_price": 0.059,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T22:50:00+10:30",
+      "soc": 80.9878,
+      "battery_kw": 0.65,
+      "solar_kw": -0.001,
+      "grid_kw": -0.014,
+      "load_kw": 0.6252,
+      "import_price": 0.2346,
+      "export_price": 0.0675,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T22:55:00+10:30",
+      "soc": 80.7603,
+      "battery_kw": 0.68,
+      "solar_kw": -0.001,
+      "grid_kw": 0.005,
+      "load_kw": 0.6795,
+      "import_price": 0.2205,
+      "export_price": 0.0546,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T23:00:00+10:30",
+      "soc": 80.4936,
+      "battery_kw": 0.63,
+      "solar_kw": -0.001,
+      "grid_kw": 0.049,
+      "load_kw": 0.6677,
+      "import_price": 0.228,
+      "export_price": 0.0615,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T23:05:00+10:30",
+      "soc": 80.2308,
+      "battery_kw": 0.61,
+      "solar_kw": -0.001,
+      "grid_kw": 0.037,
+      "load_kw": 0.6165,
+      "import_price": 0.2363,
+      "export_price": 0.069,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T23:10:00+10:30",
+      "soc": 80.0111,
+      "battery_kw": 0.6,
+      "solar_kw": -0.001,
+      "grid_kw": 0.009,
+      "load_kw": 0.5962,
+      "import_price": 0.2469,
+      "export_price": 0.0786,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T23:15:00+10:30",
+      "soc": 79.7719,
+      "battery_kw": 0.61,
+      "solar_kw": -0.001,
+      "grid_kw": -0.004,
+      "load_kw": 0.6128,
+      "import_price": 0.2257,
+      "export_price": 0.0594,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T23:20:00+10:30",
+      "soc": 79.5208,
+      "battery_kw": 0.57,
+      "solar_kw": -0.001,
+      "grid_kw": 0.011,
+      "load_kw": 0.5803,
+      "import_price": 0.2252,
+      "export_price": 0.0589,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T23:25:00+10:30",
+      "soc": 79.2776,
+      "battery_kw": 0.62,
+      "solar_kw": -0.001,
+      "grid_kw": 0.013,
+      "load_kw": 0.6165,
+      "import_price": 0.2245,
+      "export_price": 0.0583,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T23:30:00+10:30",
+      "soc": 79.0344,
+      "battery_kw": 0.59,
+      "solar_kw": -0.001,
+      "grid_kw": 0.012,
+      "load_kw": 0.613,
+      "import_price": 0.2241,
+      "export_price": 0.0579,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T23:35:00+10:30",
+      "soc": 78.803,
+      "battery_kw": 0.63,
+      "solar_kw": -0.001,
+      "grid_kw": -0.047,
+      "load_kw": 0.5657,
+      "import_price": 0.2427,
+      "export_price": 0.0748,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T23:40:00+10:30",
+      "soc": 78.6069,
+      "battery_kw": 0.49,
+      "solar_kw": -0.001,
+      "grid_kw": -0.032,
+      "load_kw": 0.4748,
+      "import_price": 0.2238,
+      "export_price": 0.0576,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T23:45:00+10:30",
+      "soc": 78.4225,
+      "battery_kw": 0.47,
+      "solar_kw": -0.001,
+      "grid_kw": -0.027,
+      "load_kw": 0.451,
+      "import_price": 0.226,
+      "export_price": 0.0596,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T23:50:00+10:30",
+      "soc": 78.2107,
+      "battery_kw": 0.57,
+      "solar_kw": -0.001,
+      "grid_kw": -0.017,
+      "load_kw": 0.5655,
+      "import_price": 0.23,
+      "export_price": 0.0632,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-09T23:55:00+10:30",
+      "soc": 77.9793,
+      "battery_kw": 0.62,
+      "solar_kw": -0.001,
+      "grid_kw": -0.01,
+      "load_kw": 0.6142,
+      "import_price": 0.2224,
+      "export_price": 0.0564,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T00:00:00+10:30",
+      "soc": 77.8499,
+      "battery_kw": 0.6,
+      "solar_kw": 0.0,
+      "grid_kw": 0.0,
+      "load_kw": 0.6,
+      "import_price": 0.2206,
+      "export_price": 0.0547,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T00:05:00+10:30",
+      "soc": 77.4968,
+      "battery_kw": 0.51,
+      "solar_kw": -0.001,
+      "grid_kw": -0.012,
+      "load_kw": 0.4848,
+      "import_price": 0.2237,
+      "export_price": 0.0575,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T00:10:00+10:30",
+      "soc": 77.2968,
+      "battery_kw": 0.62,
+      "solar_kw": -0.001,
+      "grid_kw": 0.024,
+      "load_kw": 0.636,
+      "import_price": 0.2196,
+      "export_price": 0.0538,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T00:15:00+10:30",
+      "soc": 77.0497,
+      "battery_kw": 0.63,
+      "solar_kw": -0.001,
+      "grid_kw": 0.01,
+      "load_kw": 0.6262,
+      "import_price": 0.2225,
+      "export_price": 0.0565,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T00:20:00+10:30",
+      "soc": 76.8183,
+      "battery_kw": 0.59,
+      "solar_kw": -0.001,
+      "grid_kw": -0.007,
+      "load_kw": 0.5982,
+      "import_price": 0.2167,
+      "export_price": 0.0512,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T00:25:00+10:30",
+      "soc": 76.5908,
+      "battery_kw": 0.62,
+      "solar_kw": -0.001,
+      "grid_kw": -0.034,
+      "load_kw": 0.5785,
+      "import_price": 0.2364,
+      "export_price": 0.0691,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T00:30:00+10:30",
+      "soc": 76.3633,
+      "battery_kw": 0.51,
+      "solar_kw": -0.001,
+      "grid_kw": -0.049,
+      "load_kw": 0.4695,
+      "import_price": 0.2213,
+      "export_price": 0.0553,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T00:35:00+10:30",
+      "soc": 76.1711,
+      "battery_kw": 0.45,
+      "solar_kw": -0.001,
+      "grid_kw": 0.021,
+      "load_kw": 0.4745,
+      "import_price": 0.2226,
+      "export_price": 0.0565,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T00:40:00+10:30",
+      "soc": 75.9671,
+      "battery_kw": 0.55,
+      "solar_kw": -0.001,
+      "grid_kw": -0.003,
+      "load_kw": 0.5617,
+      "import_price": 0.2204,
+      "export_price": 0.0545,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T00:45:00+10:30",
+      "soc": 75.7121,
+      "battery_kw": 0.67,
+      "solar_kw": -0.001,
+      "grid_kw": -0.035,
+      "load_kw": 0.637,
+      "import_price": 0.2243,
+      "export_price": 0.0581,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T00:50:00+10:30",
+      "soc": 75.465,
+      "battery_kw": 0.64,
+      "solar_kw": -0.001,
+      "grid_kw": 0.002,
+      "load_kw": 0.6472,
+      "import_price": 0.2294,
+      "export_price": 0.0627,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T00:55:00+10:30",
+      "soc": 75.2414,
+      "battery_kw": 0.4,
+      "solar_kw": -0.001,
+      "grid_kw": 0.041,
+      "load_kw": 0.4075,
+      "import_price": 0.2264,
+      "export_price": 0.06,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T01:00:00+10:30",
+      "soc": 75.061,
+      "battery_kw": 0.47,
+      "solar_kw": -0.001,
+      "grid_kw": -0.015,
+      "load_kw": 0.4597,
+      "import_price": 0.2183,
+      "export_price": 0.0526,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T01:05:00+10:30",
+      "soc": 74.8727,
+      "battery_kw": 0.53,
+      "solar_kw": -0.001,
+      "grid_kw": 0.035,
+      "load_kw": 0.5675,
+      "import_price": 0.2195,
+      "export_price": 0.0537,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T01:10:00+10:30",
+      "soc": 74.6452,
+      "battery_kw": 0.56,
+      "solar_kw": -0.001,
+      "grid_kw": 0.038,
+      "load_kw": 0.581,
+      "import_price": 0.228,
+      "export_price": 0.0615,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T01:15:00+10:30",
+      "soc": 74.3942,
+      "battery_kw": 0.68,
+      "solar_kw": -0.001,
+      "grid_kw": -0.025,
+      "load_kw": 0.6647,
+      "import_price": 0.2346,
+      "export_price": 0.0675,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T01:20:00+10:30",
+      "soc": 74.1392,
+      "battery_kw": 0.55,
+      "solar_kw": -0.001,
+      "grid_kw": 0.0,
+      "load_kw": 0.5515,
+      "import_price": 0.2317,
+      "export_price": 0.0648,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T01:25:00+10:30",
+      "soc": 73.9156,
+      "battery_kw": 0.58,
+      "solar_kw": -0.001,
+      "grid_kw": -0.032,
+      "load_kw": 0.57,
+      "import_price": 0.2326,
+      "export_price": 0.0657,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T01:30:00+10:30",
+      "soc": 73.6921,
+      "battery_kw": 0.55,
+      "solar_kw": -0.001,
+      "grid_kw": -0.032,
+      "load_kw": 0.5463,
+      "import_price": 0.2318,
+      "export_price": 0.0649,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T01:35:00+10:30",
+      "soc": 73.4253,
+      "battery_kw": 0.66,
+      "solar_kw": -0.001,
+      "grid_kw": 0.008,
+      "load_kw": 0.684,
+      "import_price": 0.2318,
+      "export_price": 0.0649,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T01:40:00+10:30",
+      "soc": 73.1704,
+      "battery_kw": 0.65,
+      "solar_kw": -0.001,
+      "grid_kw": -0.025,
+      "load_kw": 0.6375,
+      "import_price": 0.228,
+      "export_price": 0.0614,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T01:45:00+10:30",
+      "soc": 72.9389,
+      "battery_kw": 0.45,
+      "solar_kw": -0.001,
+      "grid_kw": 0.01,
+      "load_kw": 0.4537,
+      "import_price": 0.2247,
+      "export_price": 0.0585,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T01:50:00+10:30",
+      "soc": 72.7389,
+      "battery_kw": 0.48,
+      "solar_kw": -0.001,
+      "grid_kw": -0.002,
+      "load_kw": 0.4748,
+      "import_price": 0.2265,
+      "export_price": 0.0601,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T01:55:00+10:30",
+      "soc": 72.531,
+      "battery_kw": 0.52,
+      "solar_kw": -0.001,
+      "grid_kw": 0.0,
+      "load_kw": 0.486,
+      "import_price": 0.2265,
+      "export_price": 0.0601,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T02:00:00+10:30",
+      "soc": 72.2996,
+      "battery_kw": 0.62,
+      "solar_kw": -0.001,
+      "grid_kw": -0.005,
+      "load_kw": 0.6028,
+      "import_price": 0.2255,
+      "export_price": 0.0592,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T02:05:00+10:30",
+      "soc": 72.178,
+      "battery_kw": 0.6,
+      "solar_kw": 0.0,
+      "grid_kw": 0.0,
+      "load_kw": 0.6,
+      "import_price": 0.2319,
+      "export_price": 0.065,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T02:10:00+10:30",
+      "soc": 71.821,
+      "battery_kw": 0.6,
+      "solar_kw": -0.001,
+      "grid_kw": 0.017,
+      "load_kw": 0.6025,
+      "import_price": 0.2324,
+      "export_price": 0.0654,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T02:15:00+10:30",
+      "soc": 71.6132,
+      "battery_kw": 0.46,
+      "solar_kw": -0.001,
+      "grid_kw": 0.023,
+      "load_kw": 0.487,
+      "import_price": 0.2326,
+      "export_price": 0.0656,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T02:20:00+10:30",
+      "soc": 71.4092,
+      "battery_kw": 0.49,
+      "solar_kw": -0.001,
+      "grid_kw": -0.009,
+      "load_kw": 0.4978,
+      "import_price": 0.2322,
+      "export_price": 0.0652,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T02:25:00+10:30",
+      "soc": 71.1974,
+      "battery_kw": 0.59,
+      "solar_kw": -0.001,
+      "grid_kw": 0.033,
+      "load_kw": 0.607,
+      "import_price": 0.2187,
+      "export_price": 0.053,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T02:30:00+10:30",
+      "soc": 70.9306,
+      "battery_kw": 0.74,
+      "solar_kw": -0.001,
+      "grid_kw": 0.016,
+      "load_kw": 0.7355,
+      "import_price": 0.2316,
+      "export_price": 0.0647,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T02:35:00+10:30",
+      "soc": 70.6561,
+      "battery_kw": 0.71,
+      "solar_kw": -0.001,
+      "grid_kw": -0.015,
+      "load_kw": 0.711,
+      "import_price": 0.2415,
+      "export_price": 0.0737,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T02:40:00+10:30",
+      "soc": 70.4403,
+      "battery_kw": 0.49,
+      "solar_kw": -0.001,
+      "grid_kw": -0.031,
+      "load_kw": 0.4735,
+      "import_price": 0.2277,
+      "export_price": 0.0612,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T02:45:00+10:30",
+      "soc": 70.2403,
+      "battery_kw": 0.5,
+      "solar_kw": -0.001,
+      "grid_kw": -0.025,
+      "load_kw": 0.491,
+      "import_price": 0.2427,
+      "export_price": 0.0748,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T02:50:00+10:30",
+      "soc": 70.0246,
+      "battery_kw": 0.62,
+      "solar_kw": -0.001,
+      "grid_kw": -0.011,
+      "load_kw": 0.6298,
+      "import_price": 0.2265,
+      "export_price": 0.0601,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T02:55:00+10:30",
+      "soc": 69.7892,
+      "battery_kw": 0.55,
+      "solar_kw": -0.001,
+      "grid_kw": 0.018,
+      "load_kw": 0.5645,
+      "import_price": 0.237,
+      "export_price": 0.0697,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T03:00:00+10:30",
+      "soc": 69.5539,
+      "battery_kw": 0.6,
+      "solar_kw": -0.001,
+      "grid_kw": 0.024,
+      "load_kw": 0.5965,
+      "import_price": 0.2313,
+      "export_price": 0.0644,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T03:05:00+10:30",
+      "soc": 69.342,
+      "battery_kw": 0.48,
+      "solar_kw": -0.001,
+      "grid_kw": -0.031,
+      "load_kw": 0.4813,
+      "import_price": 0.2337,
+      "export_price": 0.0667,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T03:10:00+10:30",
+      "soc": 69.142,
+      "battery_kw": 0.45,
+      "solar_kw": -0.001,
+      "grid_kw": 0.032,
+      "load_kw": 0.4855,
+      "import_price": 0.2181,
+      "export_price": 0.0525,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T03:15:00+10:30",
+      "soc": 68.938,
+      "battery_kw": 0.56,
+      "solar_kw": -0.001,
+      "grid_kw": 0.023,
+      "load_kw": 0.5653,
+      "import_price": 0.2244,
+      "export_price": 0.0582,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T03:20:00+10:30",
+      "soc": 68.7105,
+      "battery_kw": 0.69,
+      "solar_kw": -0.001,
+      "grid_kw": -0.041,
+      "load_kw": 0.6525,
+      "import_price": 0.2346,
+      "export_price": 0.0675,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T03:25:00+10:30",
+      "soc": 68.4595,
+      "battery_kw": 0.64,
+      "solar_kw": -0.001,
+      "grid_kw": -0.022,
+      "load_kw": 0.6512,
+      "import_price": 0.236,
+      "export_price": 0.0688,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T03:30:00+10:30",
+      "soc": 68.232,
+      "battery_kw": 0.43,
+      "solar_kw": -0.001,
+      "grid_kw": -0.001,
+      "load_kw": 0.4165,
+      "import_price": 0.2354,
+      "export_price": 0.0682,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T03:35:00+10:30",
+      "soc": 68.0476,
+      "battery_kw": 0.43,
+      "solar_kw": -0.001,
+      "grid_kw": -0.002,
+      "load_kw": 0.432,
+      "import_price": 0.2346,
+      "export_price": 0.0675,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T03:40:00+10:30",
+      "soc": 67.8554,
+      "battery_kw": 0.63,
+      "solar_kw": -0.001,
+      "grid_kw": -0.048,
+      "load_kw": 0.5992,
+      "import_price": 0.2341,
+      "export_price": 0.067,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T03:45:00+10:30",
+      "soc": 67.6201,
+      "battery_kw": 0.6,
+      "solar_kw": -0.001,
+      "grid_kw": -0.021,
+      "load_kw": 0.5873,
+      "import_price": 0.2374,
+      "export_price": 0.07,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T03:50:00+10:30",
+      "soc": 67.3887,
+      "battery_kw": 0.58,
+      "solar_kw": -0.001,
+      "grid_kw": 0.023,
+      "load_kw": 0.594,
+      "import_price": 0.2346,
+      "export_price": 0.0675,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T03:55:00+10:30",
+      "soc": 67.1612,
+      "battery_kw": 0.51,
+      "solar_kw": -0.001,
+      "grid_kw": -0.014,
+      "load_kw": 0.4755,
+      "import_price": 0.232,
+      "export_price": 0.0651,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T04:00:00+10:30",
+      "soc": 66.965,
+      "battery_kw": 0.49,
+      "solar_kw": -0.001,
+      "grid_kw": -0.037,
+      "load_kw": 0.474,
+      "import_price": 0.2356,
+      "export_price": 0.0684,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T04:05:00+10:30",
+      "soc": 66.765,
+      "battery_kw": 0.58,
+      "solar_kw": -0.001,
+      "grid_kw": 0.011,
+      "load_kw": 0.5825,
+      "import_price": 0.2338,
+      "export_price": 0.0667,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T04:10:00+10:30",
+      "soc": 66.6395,
+      "battery_kw": 0.73,
+      "solar_kw": 0.0,
+      "grid_kw": 0.0,
+      "load_kw": 0.73,
+      "import_price": 0.2352,
+      "export_price": 0.068,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T04:15:00+10:30",
+      "soc": 66.2433,
+      "battery_kw": 0.7,
+      "solar_kw": -0.001,
+      "grid_kw": 0.021,
+      "load_kw": 0.705,
+      "import_price": 0.2351,
+      "export_price": 0.068,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T04:20:00+10:30",
+      "soc": 66.0001,
+      "battery_kw": 0.45,
+      "solar_kw": -0.001,
+      "grid_kw": 0.011,
+      "load_kw": 0.4497,
+      "import_price": 0.2353,
+      "export_price": 0.0681,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T04:25:00+10:30",
+      "soc": 65.8118,
+      "battery_kw": 0.43,
+      "solar_kw": -0.001,
+      "grid_kw": 0.03,
+      "load_kw": 0.4283,
+      "import_price": 0.2346,
+      "export_price": 0.0675,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T04:30:00+10:30",
+      "soc": 65.6275,
+      "battery_kw": 0.44,
+      "solar_kw": -0.001,
+      "grid_kw": -0.001,
+      "load_kw": 0.4238,
+      "import_price": 0.2327,
+      "export_price": 0.0657,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T04:35:00+10:30",
+      "soc": 65.4157,
+      "battery_kw": 0.53,
+      "solar_kw": -0.001,
+      "grid_kw": 0.055,
+      "load_kw": 0.5607,
+      "import_price": 0.2335,
+      "export_price": 0.0665,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T04:40:00+10:30",
+      "soc": 65.1882,
+      "battery_kw": 0.57,
+      "solar_kw": -0.001,
+      "grid_kw": -0.008,
+      "load_kw": 0.5763,
+      "import_price": 0.2353,
+      "export_price": 0.0681,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T04:45:00+10:30",
+      "soc": 64.9724,
+      "battery_kw": 0.42,
+      "solar_kw": -0.001,
+      "grid_kw": -0.006,
+      "load_kw": 0.4288,
+      "import_price": 0.234,
+      "export_price": 0.0669,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T04:50:00+10:30",
+      "soc": 64.7841,
+      "battery_kw": 0.44,
+      "solar_kw": -0.001,
+      "grid_kw": 0.04,
+      "load_kw": 0.4592,
+      "import_price": 0.2353,
+      "export_price": 0.0681,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T04:55:00+10:30",
+      "soc": 64.588,
+      "battery_kw": 0.45,
+      "solar_kw": -0.001,
+      "grid_kw": -0.007,
+      "load_kw": 0.4565,
+      "import_price": 0.2394,
+      "export_price": 0.0718,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T05:00:00+10:30",
+      "soc": 64.3291,
+      "battery_kw": 0.75,
+      "solar_kw": -0.001,
+      "grid_kw": -0.04,
+      "load_kw": 0.72,
+      "import_price": 0.2346,
+      "export_price": 0.0675,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T05:05:00+10:30",
+      "soc": 64.0585,
+      "battery_kw": 0.69,
+      "solar_kw": -0.001,
+      "grid_kw": 0.025,
+      "load_kw": 0.6937,
+      "import_price": 0.2346,
+      "export_price": 0.0675,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T05:10:00+10:30",
+      "soc": 63.8231,
+      "battery_kw": 0.45,
+      "solar_kw": -0.001,
+      "grid_kw": 0.009,
+      "load_kw": 0.4848,
+      "import_price": 0.2388,
+      "export_price": 0.0713,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T05:15:00+10:30",
+      "soc": 63.627,
+      "battery_kw": 0.47,
+      "solar_kw": -0.001,
+      "grid_kw": 0.004,
+      "load_kw": 0.4775,
+      "import_price": 0.235,
+      "export_price": 0.0678,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T05:20:00+10:30",
+      "soc": 63.427,
+      "battery_kw": 0.46,
+      "solar_kw": -0.001,
+      "grid_kw": -0.025,
+      "load_kw": 0.4577,
+      "import_price": 0.2366,
+      "export_price": 0.0693,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T05:25:00+10:30",
+      "soc": 63.2073,
+      "battery_kw": 0.6,
+      "solar_kw": -0.001,
+      "grid_kw": 0.0,
+      "load_kw": 0.5803,
+      "import_price": 0.2355,
+      "export_price": 0.0682,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T05:30:00+10:30",
+      "soc": 63.0857,
+      "battery_kw": 0.48,
+      "solar_kw": 0.0,
+      "grid_kw": 0.0,
+      "load_kw": 0.48,
+      "import_price": 0.2365,
+      "export_price": 0.0692,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T05:35:00+10:30",
+      "soc": 62.7562,
+      "battery_kw": 0.53,
+      "solar_kw": -0.001,
+      "grid_kw": 0.043,
+      "load_kw": 0.544,
+      "import_price": 0.2346,
+      "export_price": 0.0675,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T05:40:00+10:30",
+      "soc": 62.5758,
+      "battery_kw": 0.46,
+      "solar_kw": -0.001,
+      "grid_kw": -0.04,
+      "load_kw": 0.4415,
+      "import_price": 0.2364,
+      "export_price": 0.0691,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T05:45:00+10:30",
+      "soc": 62.3601,
+      "battery_kw": 0.55,
+      "solar_kw": 0.0,
+      "grid_kw": 0.015,
+      "load_kw": 0.5305,
+      "import_price": 0.2343,
+      "export_price": 0.0672,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T05:50:00+10:30",
+      "soc": 62.1169,
+      "battery_kw": 0.68,
+      "solar_kw": 0.0,
+      "grid_kw": -0.004,
+      "load_kw": 0.6775,
+      "import_price": 0.2338,
+      "export_price": 0.0667,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T05:55:00+10:30",
+      "soc": 61.8972,
+      "battery_kw": 0.54,
+      "solar_kw": 0.0,
+      "grid_kw": 0.003,
+      "load_kw": 0.558,
+      "import_price": 0.2319,
+      "export_price": 0.065,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T06:00:00+10:30",
+      "soc": 61.6619,
+      "battery_kw": 0.57,
+      "solar_kw": 0.0,
+      "grid_kw": -0.017,
+      "load_kw": 0.5445,
+      "import_price": 0.2346,
+      "export_price": 0.0675,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T06:05:00+10:30",
+      "soc": 61.4618,
+      "battery_kw": 0.47,
+      "solar_kw": 0.021,
+      "grid_kw": -0.045,
+      "load_kw": 0.4723,
+      "import_price": 0.2346,
+      "export_price": 0.0675,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T06:10:00+10:30",
+      "soc": 61.2696,
+      "battery_kw": 0.49,
+      "solar_kw": 0.042,
+      "grid_kw": 0.0,
+      "load_kw": 0.503,
+      "import_price": 0.2269,
+      "export_price": 0.0604,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T06:15:00+10:30",
+      "soc": 61.0774,
+      "battery_kw": 0.51,
+      "solar_kw": 0.058,
+      "grid_kw": -0.003,
+      "load_kw": 0.5777,
+      "import_price": 0.2158,
+      "export_price": 0.0504,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T06:20:00+10:30",
+      "soc": 60.8617,
+      "battery_kw": 0.52,
+      "solar_kw": 0.08,
+      "grid_kw": -0.012,
+      "load_kw": 0.5897,
+      "import_price": 0.2149,
+      "export_price": 0.0496,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T06:25:00+10:30",
+      "soc": 60.6616,
+      "battery_kw": 0.48,
+      "solar_kw": 0.132,
+      "grid_kw": -0.034,
+      "load_kw": 0.5843,
+      "import_price": 0.2072,
+      "export_price": 0.0425,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T06:30:00+10:30",
+      "soc": 60.4655,
+      "battery_kw": 0.42,
+      "solar_kw": 0.187,
+      "grid_kw": -0.031,
+      "load_kw": 0.592,
+      "import_price": 0.2099,
+      "export_price": 0.045,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T06:35:00+10:30",
+      "soc": 60.3008,
+      "battery_kw": 0.35,
+      "solar_kw": 0.217,
+      "grid_kw": -0.04,
+      "load_kw": 0.5555,
+      "import_price": 0.2035,
+      "export_price": 0.0392,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T06:40:00+10:30",
+      "soc": 60.187,
+      "battery_kw": 0.33,
+      "solar_kw": 0.262,
+      "grid_kw": 0.016,
+      "load_kw": 0.607,
+      "import_price": 0.2029,
+      "export_price": 0.0387,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T06:45:00+10:30",
+      "soc": 60.0537,
+      "battery_kw": 0.27,
+      "solar_kw": 0.292,
+      "grid_kw": 0.008,
+      "load_kw": 0.5413,
+      "import_price": 0.2039,
+      "export_price": 0.0395,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T06:50:00+10:30",
+      "soc": 59.9321,
+      "battery_kw": 0.26,
+      "solar_kw": 0.31,
+      "grid_kw": -0.021,
+      "load_kw": 0.5437,
+      "import_price": 0.1976,
+      "export_price": 0.0338,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T06:55:00+10:30",
+      "soc": 59.8418,
+      "battery_kw": 0.1,
+      "solar_kw": 0.253,
+      "grid_kw": 0.054,
+      "load_kw": 0.4083,
+      "import_price": 0.2346,
+      "export_price": 0.0675,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T07:00:00+10:30",
+      "soc": 59.7869,
+      "battery_kw": 0.05,
+      "solar_kw": 0.39,
+      "grid_kw": 0.003,
+      "load_kw": 0.4283,
+      "import_price": 0.2349,
+      "export_price": 0.0677,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T07:05:00+10:30",
+      "soc": 59.7163,
+      "battery_kw": 0.32,
+      "solar_kw": 0.312,
+      "grid_kw": -0.032,
+      "load_kw": 0.6158,
+      "import_price": 0.2643,
+      "export_price": 0.0945,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T07:10:00+10:30",
+      "soc": 59.4888,
+      "battery_kw": 0.43,
+      "solar_kw": 0.299,
+      "grid_kw": 0.035,
+      "load_kw": 0.7375,
+      "import_price": 0.3311,
+      "export_price": 0.1552,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T07:15:00+10:30",
+      "soc": 59.3202,
+      "battery_kw": 0.42,
+      "solar_kw": 0.303,
+      "grid_kw": 0.017,
+      "load_kw": 0.726,
+      "import_price": 0.3311,
+      "export_price": 0.1552,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T07:20:00+10:30",
+      "soc": 59.0534,
+      "battery_kw": 0.05,
+      "solar_kw": 0.39,
+      "grid_kw": 0.011,
+      "load_kw": 0.4728,
+      "import_price": 0.3608,
+      "export_price": 0.1822,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T07:25:00+10:30",
+      "soc": 57.7982,
+      "battery_kw": 9.97,
+      "solar_kw": 0.403,
+      "grid_kw": -9.712,
+      "load_kw": 0.6817,
+      "import_price": 1.3988,
+      "export_price": 1.1258,
+      "hbc_state": "DISCHARGE_GRID"
+    },
+    {
+      "time": "2026-12-10T07:30:00+10:30",
+      "soc": 54.4289,
+      "battery_kw": 9.98,
+      "solar_kw": 0.5,
+      "grid_kw": -9.86,
+      "load_kw": 0.6188,
+      "import_price": 1.3988,
+      "export_price": 1.1258,
+      "hbc_state": "DISCHARGE_GRID"
+    },
+    {
+      "time": "2026-12-10T07:35:00+10:30",
+      "soc": 52.7265,
+      "battery_kw": -0.43,
+      "solar_kw": 1.135,
+      "grid_kw": 0.0,
+      "load_kw": 0.705,
+      "import_price": 0.3311,
+      "export_price": 0.1552,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T07:40:00+10:30",
+      "soc": 51.0477,
+      "battery_kw": 9.96,
+      "solar_kw": 0.667,
+      "grid_kw": -9.863,
+      "load_kw": 0.7732,
+      "import_price": 1.3988,
+      "export_price": 1.1258,
+      "hbc_state": "DISCHARGE_GRID"
+    },
+    {
+      "time": "2026-12-10T07:45:00+10:30",
+      "soc": 47.8038,
+      "battery_kw": 9.97,
+      "solar_kw": 0.845,
+      "grid_kw": -10.29,
+      "load_kw": 0.521,
+      "import_price": 1.1036,
+      "export_price": 0.8575,
+      "hbc_state": "DISCHARGE_GRID"
+    },
+    {
+      "time": "2026-12-10T07:50:00+10:30",
+      "soc": 44.3481,
+      "battery_kw": 9.98,
+      "solar_kw": 0.403,
+      "grid_kw": -9.76,
+      "load_kw": 0.6142,
+      "import_price": 0.5316,
+      "export_price": 0.3374,
+      "hbc_state": "DISCHARGE_GRID"
+    },
+    {
+      "time": "2026-12-10T07:55:00+10:30",
+      "soc": 42.1045,
+      "battery_kw": 0.17,
+      "solar_kw": 0.486,
+      "grid_kw": -0.019,
+      "load_kw": 0.6265,
+      "import_price": 0.3311,
+      "export_price": 0.1552,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T08:00:00+10:30",
+      "soc": 42.026,
+      "battery_kw": -0.06,
+      "solar_kw": 0.831,
+      "grid_kw": 0.004,
+      "load_kw": 0.792,
+      "import_price": 0.1604,
+      "export_price": -0.0,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T08:05:00+10:30",
+      "soc": 42.077,
+      "battery_kw": 2.02,
+      "solar_kw": 0.784,
+      "grid_kw": -0.055,
+      "load_kw": 2.7365,
+      "import_price": 0.1604,
+      "export_price": -0.0,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T08:10:00+10:30",
+      "soc": 41.4024,
+      "battery_kw": 2.02,
+      "solar_kw": 0.72,
+      "grid_kw": -0.018,
+      "load_kw": 2.7205,
+      "import_price": 0.1641,
+      "export_price": 0.0034,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T08:15:00+10:30",
+      "soc": 41.2219,
+      "battery_kw": -0.36,
+      "solar_kw": 1.02,
+      "grid_kw": 0.014,
+      "load_kw": 0.6747,
+      "import_price": 0.3311,
+      "export_price": 0.1552,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T08:20:00+10:30",
+      "soc": 41.3592,
+      "battery_kw": -1.25,
+      "solar_kw": 1.902,
+      "grid_kw": 0.0,
+      "load_kw": 0.667,
+      "import_price": 0.1709,
+      "export_price": 0.0096,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T08:25:00+10:30",
+      "soc": 41.6063,
+      "battery_kw": 1.0,
+      "solar_kw": 0.916,
+      "grid_kw": -0.131,
+      "load_kw": 1.792,
+      "import_price": 0.1709,
+      "export_price": 0.0096,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T08:30:00+10:30",
+      "soc": 41.4494,
+      "battery_kw": 0.37,
+      "solar_kw": 1.303,
+      "grid_kw": 0.016,
+      "load_kw": 1.707,
+      "import_price": 0.2607,
+      "export_price": 0.0912,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T08:35:00+10:30",
+      "soc": 41.6612,
+      "battery_kw": -0.95,
+      "solar_kw": 1.891,
+      "grid_kw": -0.01,
+      "load_kw": 0.9275,
+      "import_price": 0.1709,
+      "export_price": 0.0096,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T08:40:00+10:30",
+      "soc": 41.8142,
+      "battery_kw": -0.18,
+      "solar_kw": 1.959,
+      "grid_kw": -0.091,
+      "load_kw": 1.7303,
+      "import_price": 0.1552,
+      "export_price": -0.0047,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T08:45:00+10:30",
+      "soc": 42.0496,
+      "battery_kw": -1.41,
+      "solar_kw": 2.048,
+      "grid_kw": 0.012,
+      "load_kw": 0.6258,
+      "import_price": 0.1641,
+      "export_price": 0.0034,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T08:50:00+10:30",
+      "soc": 42.3516,
+      "battery_kw": 0.01,
+      "solar_kw": 1.623,
+      "grid_kw": -0.037,
+      "load_kw": 1.5953,
+      "import_price": 0.153,
+      "export_price": -0.0067,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T08:55:00+10:30",
+      "soc": 42.4693,
+      "battery_kw": -0.7,
+      "solar_kw": 2.236,
+      "grid_kw": -0.014,
+      "load_kw": 1.519,
+      "import_price": 0.1539,
+      "export_price": -0.0059,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T09:00:00+10:30",
+      "soc": 42.6419,
+      "battery_kw": -0.96,
+      "solar_kw": 2.336,
+      "grid_kw": -0.003,
+      "load_kw": 1.38,
+      "import_price": 0.153,
+      "export_price": -0.0067,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T09:05:00+10:30",
+      "soc": 42.8929,
+      "battery_kw": -0.8,
+      "solar_kw": 2.37,
+      "grid_kw": 0.062,
+      "load_kw": 1.6167,
+      "import_price": 0.1517,
+      "export_price": -0.0079,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T09:10:00+10:30",
+      "soc": 43.0969,
+      "battery_kw": -0.69,
+      "solar_kw": 2.447,
+      "grid_kw": 0.063,
+      "load_kw": 1.8013,
+      "import_price": 0.1516,
+      "export_price": -0.008,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T09:15:00+10:30",
+      "soc": 42.5006,
+      "battery_kw": 1.65,
+      "solar_kw": 2.15,
+      "grid_kw": -0.062,
+      "load_kw": 3.7677,
+      "import_price": 0.153,
+      "export_price": -0.0067,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T09:20:00+10:30",
+      "soc": 42.2378,
+      "battery_kw": -0.65,
+      "solar_kw": 2.581,
+      "grid_kw": -0.112,
+      "load_kw": 1.819,
+      "import_price": 0.153,
+      "export_price": -0.0067,
+      "hbc_state": "SELF_CONSUMPTION"
+    },
+    {
+      "time": "2026-12-10T09:25:00+10:30",
+      "soc": 42.4653,
+      "battery_kw": 0.79,
+      "solar_kw": 2.658,
+      "grid_kw": -0.034,
+      "load_kw": 3.4333,
+      "import_price": 0.153,
+      "export_price": -0.0067,
+      "hbc_state": "SELF_CONSUMPTION"
+    }
+  ],
+  "dec9_2030_forecasts": {
+    "import_forecast": [
+      {
+        "time": "2026-12-09T20:30:00+10:30",
+        "value": 0.506
+      },
+      {
+        "time": "2026-12-09T20:35:00+10:30",
+        "value": 0.4976
+      },
+      {
+        "time": "2026-12-09T20:40:00+10:30",
+        "value": 0.4954
+      },
+      {
+        "time": "2026-12-09T20:45:00+10:30",
+        "value": 0.4977
+      },
+      {
+        "time": "2026-12-09T20:50:00+10:30",
+        "value": 0.4978
+      },
+      {
+        "time": "2026-12-09T20:55:00+10:30",
+        "value": 0.4986
+      },
+      {
+        "time": "2026-12-09T21:00:00+10:30",
+        "value": 0.2198
+      },
+      {
+        "time": "2026-12-09T21:05:00+10:30",
+        "value": 0.2191
+      },
+      {
+        "time": "2026-12-09T21:10:00+10:30",
+        "value": 0.2193
+      },
+      {
+        "time": "2026-12-09T21:15:00+10:30",
+        "value": 0.2191
+      },
+      {
+        "time": "2026-12-09T21:20:00+10:30",
+        "value": 0.2199
+      },
+      {
+        "time": "2026-12-09T21:25:00+10:30",
+        "value": 0.2206
+      },
+      {
+        "time": "2026-12-09T21:30:00+10:30",
+        "value": 0.2252
+      },
+      {
+        "time": "2026-12-09T22:00:00+10:30",
+        "value": 0.2296
+      },
+      {
+        "time": "2026-12-09T22:30:00+10:30",
+        "value": 0.231
+      },
+      {
+        "time": "2026-12-09T23:00:00+10:30",
+        "value": 0.2323
+      },
+      {
+        "time": "2026-12-09T23:30:00+10:30",
+        "value": 0.2326
+      },
+      {
+        "time": "2026-12-10T00:00:00+10:30",
+        "value": 0.2358
+      },
+      {
+        "time": "2026-12-10T00:30:00+10:30",
+        "value": 0.2355
+      },
+      {
+        "time": "2026-12-10T01:00:00+10:30",
+        "value": 0.2398
+      },
+      {
+        "time": "2026-12-10T01:30:00+10:30",
+        "value": 0.2393
+      },
+      {
+        "time": "2026-12-10T02:00:00+10:30",
+        "value": 0.2409
+      },
+      {
+        "time": "2026-12-10T02:30:00+10:30",
+        "value": 0.2412
+      },
+      {
+        "time": "2026-12-10T03:00:00+10:30",
+        "value": 0.2408
+      },
+      {
+        "time": "2026-12-10T03:30:00+10:30",
+        "value": 0.2456
+      },
+      {
+        "time": "2026-12-10T04:00:00+10:30",
+        "value": 0.2501
+      },
+      {
+        "time": "2026-12-10T04:30:00+10:30",
+        "value": 0.261
+      },
+      {
+        "time": "2026-12-10T05:00:00+10:30",
+        "value": 0.2674
+      },
+      {
+        "time": "2026-12-10T05:30:00+10:30",
+        "value": 0.2667
+      },
+      {
+        "time": "2026-12-10T06:00:00+10:30",
+        "value": 0.2626
+      },
+      {
+        "time": "2026-12-10T06:30:00+10:30",
+        "value": 0.2587
+      },
+      {
+        "time": "2026-12-10T07:00:00+10:30",
+        "value": 0.2448
+      },
+      {
+        "time": "2026-12-10T07:30:00+10:30",
+        "value": 0.2165
+      },
+      {
+        "time": "2026-12-10T08:00:00+10:30",
+        "value": 0.1761
+      },
+      {
+        "time": "2026-12-10T08:30:00+10:30",
+        "value": 0.155
+      },
+      {
+        "time": "2026-12-10T09:00:00+10:30",
+        "value": 0.147
+      },
+      {
+        "time": "2026-12-10T09:30:00+10:30",
+        "value": 0.1385
+      },
+      {
+        "time": "2026-12-10T10:00:00+10:30",
+        "value": 0.0479
+      },
+      {
+        "time": "2026-12-10T10:30:00+10:30",
+        "value": 0.0388
+      },
+      {
+        "time": "2026-12-10T11:00:00+10:30",
+        "value": 0.0343
+      },
+      {
+        "time": "2026-12-10T11:30:00+10:30",
+        "value": 0.0301
+      },
+      {
+        "time": "2026-12-10T12:00:00+10:30",
+        "value": 0.024
+      },
+      {
+        "time": "2026-12-10T12:30:00+10:30",
+        "value": 0.0181
+      },
+      {
+        "time": "2026-12-10T13:00:00+10:30",
+        "value": 0.0158
+      },
+      {
+        "time": "2026-12-10T13:30:00+10:30",
+        "value": 0.0154
+      },
+      {
+        "time": "2026-12-10T14:00:00+10:30",
+        "value": 0.0147
+      },
+      {
+        "time": "2026-12-10T14:30:00+10:30",
+        "value": 0.013
+      },
+      {
+        "time": "2026-12-10T15:00:00+10:30",
+        "value": 0.0118
+      },
+      {
+        "time": "2026-12-10T15:30:00+10:30",
+        "value": 0.0215
+      },
+      {
+        "time": "2026-12-10T16:00:00+10:30",
+        "value": 0.1045
+      },
+      {
+        "time": "2026-12-10T16:30:00+10:30",
+        "value": 0.1138
+      },
+      {
+        "time": "2026-12-10T17:00:00+10:30",
+        "value": 0.4026
+      },
+      {
+        "time": "2026-12-10T17:30:00+10:30",
+        "value": 0.4314
+      },
+      {
+        "time": "2026-12-10T18:00:00+10:30",
+        "value": 0.4726
+      },
+      {
+        "time": "2026-12-10T18:30:00+10:30",
+        "value": 0.5174
+      },
+      {
+        "time": "2026-12-10T19:00:00+10:30",
+        "value": 0.5578
+      },
+      {
+        "time": "2026-12-10T19:30:00+10:30",
+        "value": 0.5734
+      },
+      {
+        "time": "2026-12-10T20:00:00+10:30",
+        "value": 0.5764
+      }
+    ],
+    "export_forecast": [
+      {
+        "time": "2026-12-09T20:30:00+10:30",
+        "value": 0.1931
+      },
+      {
+        "time": "2026-12-09T20:35:00+10:30",
+        "value": 0.1854
+      },
+      {
+        "time": "2026-12-09T20:40:00+10:30",
+        "value": 0.1835
+      },
+      {
+        "time": "2026-12-09T20:45:00+10:30",
+        "value": 0.1856
+      },
+      {
+        "time": "2026-12-09T20:50:00+10:30",
+        "value": 0.1857
+      },
+      {
+        "time": "2026-12-09T20:55:00+10:30",
+        "value": 0.1864
+      },
+      {
+        "time": "2026-12-09T21:00:00+10:30",
+        "value": 0.054
+      },
+      {
+        "time": "2026-12-09T21:05:00+10:30",
+        "value": 0.0534
+      },
+      {
+        "time": "2026-12-09T21:10:00+10:30",
+        "value": 0.0535
+      },
+      {
+        "time": "2026-12-09T21:15:00+10:30",
+        "value": 0.0533
+      },
+      {
+        "time": "2026-12-09T21:20:00+10:30",
+        "value": 0.0541
+      },
+      {
+        "time": "2026-12-09T21:25:00+10:30",
+        "value": 0.0548
+      },
+      {
+        "time": "2026-12-09T21:30:00+10:30",
+        "value": 0.0589
+      },
+      {
+        "time": "2026-12-09T22:00:00+10:30",
+        "value": 0.0629
+      },
+      {
+        "time": "2026-12-09T22:30:00+10:30",
+        "value": 0.0642
+      },
+      {
+        "time": "2026-12-09T23:00:00+10:30",
+        "value": 0.0654
+      },
+      {
+        "time": "2026-12-09T23:30:00+10:30",
+        "value": 0.0657
+      },
+      {
+        "time": "2026-12-10T00:00:00+10:30",
+        "value": 0.0685
+      },
+      {
+        "time": "2026-12-10T00:30:00+10:30",
+        "value": 0.0682
+      },
+      {
+        "time": "2026-12-10T01:00:00+10:30",
+        "value": 0.0722
+      },
+      {
+        "time": "2026-12-10T01:30:00+10:30",
+        "value": 0.0717
+      },
+      {
+        "time": "2026-12-10T02:00:00+10:30",
+        "value": 0.0732
+      },
+      {
+        "time": "2026-12-10T02:30:00+10:30",
+        "value": 0.0735
+      },
+      {
+        "time": "2026-12-10T03:00:00+10:30",
+        "value": 0.0731
+      },
+      {
+        "time": "2026-12-10T03:30:00+10:30",
+        "value": 0.0774
+      },
+      {
+        "time": "2026-12-10T04:00:00+10:30",
+        "value": 0.0816
+      },
+      {
+        "time": "2026-12-10T04:30:00+10:30",
+        "value": 0.0914
+      },
+      {
+        "time": "2026-12-10T05:00:00+10:30",
+        "value": 0.0973
+      },
+      {
+        "time": "2026-12-10T05:30:00+10:30",
+        "value": 0.0966
+      },
+      {
+        "time": "2026-12-10T06:00:00+10:30",
+        "value": 0.093
+      },
+      {
+        "time": "2026-12-10T06:30:00+10:30",
+        "value": 0.0894
+      },
+      {
+        "time": "2026-12-10T07:00:00+10:30",
+        "value": 0.0768
+      },
+      {
+        "time": "2026-12-10T07:30:00+10:30",
+        "value": 0.051
+      },
+      {
+        "time": "2026-12-10T08:00:00+10:30",
+        "value": 0.0143
+      },
+      {
+        "time": "2026-12-10T08:30:00+10:30",
+        "value": -0.0049
+      },
+      {
+        "time": "2026-12-10T09:00:00+10:30",
+        "value": -0.0121
+      },
+      {
+        "time": "2026-12-10T09:30:00+10:30",
+        "value": -0.0199
+      },
+      {
+        "time": "2026-12-10T10:00:00+10:30",
+        "value": -0.0376
+      },
+      {
+        "time": "2026-12-10T10:30:00+10:30",
+        "value": -0.0458
+      },
+      {
+        "time": "2026-12-10T11:00:00+10:30",
+        "value": -0.0499
+      },
+      {
+        "time": "2026-12-10T11:30:00+10:30",
+        "value": -0.0538
+      },
+      {
+        "time": "2026-12-10T12:00:00+10:30",
+        "value": -0.0593
+      },
+      {
+        "time": "2026-12-10T12:30:00+10:30",
+        "value": -0.0647
+      },
+      {
+        "time": "2026-12-10T13:00:00+10:30",
+        "value": -0.0667
+      },
+      {
+        "time": "2026-12-10T13:30:00+10:30",
+        "value": -0.0671
+      },
+      {
+        "time": "2026-12-10T14:00:00+10:30",
+        "value": -0.0678
+      },
+      {
+        "time": "2026-12-10T14:30:00+10:30",
+        "value": -0.0693
+      },
+      {
+        "time": "2026-12-10T15:00:00+10:30",
+        "value": -0.0704
+      },
+      {
+        "time": "2026-12-10T15:30:00+10:30",
+        "value": -0.0615
+      },
+      {
+        "time": "2026-12-10T16:00:00+10:30",
+        "value": -0.0508
+      },
+      {
+        "time": "2026-12-10T16:30:00+10:30",
+        "value": -0.0424
+      },
+      {
+        "time": "2026-12-10T17:00:00+10:30",
+        "value": 0.0991
+      },
+      {
+        "time": "2026-12-10T17:30:00+10:30",
+        "value": 0.1253
+      },
+      {
+        "time": "2026-12-10T18:00:00+10:30",
+        "value": 0.1627
+      },
+      {
+        "time": "2026-12-10T18:30:00+10:30",
+        "value": 0.2034
+      },
+      {
+        "time": "2026-12-10T19:00:00+10:30",
+        "value": 0.2402
+      },
+      {
+        "time": "2026-12-10T19:30:00+10:30",
+        "value": 0.2543
+      },
+      {
+        "time": "2026-12-10T20:00:00+10:30",
+        "value": 0.2571
+      }
+    ]
+  }
+}

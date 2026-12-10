@@ -13,6 +13,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
+from .acquisition_cost import update_acquisition_cost
 from .const import (
     CONF_BATTERY_CAPACITY,
     CONF_BATTERY_CHARGE_RATE_MAX,
@@ -119,6 +120,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
         self._costs_loaded = False
         self._last_saved_acquisition: float = 0.10
         self._last_update_time = None
+        self._last_acq_update_time = None
         self._last_grid_power = 0.0
         self._last_buy_price = 0.0
         self._last_sell_price = 0.0
@@ -287,6 +289,60 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
         except (ValueError, TypeError):
             _LOGGER.error(f"Could not convert {entity_id} state '{state.state}' to float")
             return 0.0
+
+    def _is_sensor_available(self, entity_id: str) -> bool:
+        """Return True if entity_id is configured and has a valid numeric state."""
+        if not entity_id:
+            return False
+        state = self.hass.states.get(entity_id)
+        if state is None or state.state in ("unavailable", "unknown", ""):
+            return False
+        try:
+            float(state.state)
+            return True
+        except (ValueError, TypeError):
+            return False
+
+    def _update_dynamic_acquisition_cost(
+        self,
+        now: Any,
+        soc: float,
+        battery_p: float,
+        solar_p: float,
+        load_p: float,
+        grid_p: float,
+        current_price: float,
+    ) -> None:
+        """Update rolling energy-weighted acquisition cost from real charging telemetry (Feature 067)."""
+        prev_time = getattr(self, "_last_acq_update_time", None)
+        self._last_acq_update_time = now
+        if prev_time is None:
+            return
+
+        soc_entity = self.config.get(CONF_BATTERY_SOC_ENTITY, "")
+        batt_entity = self.config.get(CONF_BATTERY_POWER_ENTITY, "")
+        if not self._is_sensor_available(soc_entity) or not self._is_sensor_available(batt_entity):
+            return
+
+        grid_entity = self.config.get(CONF_GRID_ENTITY, "")
+        grid_kw: float | None = grid_p if self._is_sensor_available(grid_entity) else None
+
+        dt_seconds = (now - prev_time).total_seconds()
+        capacity = float(self.config.get(CONF_BATTERY_CAPACITY, 27.0))
+        rte = float(self.config.get(CONF_ROUND_TRIP_EFFICIENCY, DEFAULT_ROUND_TRIP_EFFICIENCY))
+
+        self.acquisition_cost = update_acquisition_cost(
+            current_acq_cost=self.acquisition_cost,
+            soc_pct=soc,
+            capacity_kwh=capacity,
+            battery_power_kw=battery_p,
+            solar_power_kw=solar_p,
+            load_power_kw=load_p,
+            import_price=current_price,
+            dt_seconds=dt_seconds,
+            round_trip_efficiency=rte,
+            grid_power_kw=grid_kw,
+        )
 
     def _build_sensor_diagnostics(self) -> list[dict[str, Any]]:
         """Build sensor availability report for API diagnostics (spec 2.4)."""
@@ -722,6 +778,18 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                     current_export_price = self._get_sensor_value(current_export_entity)
                 else:
                     current_export_price = self.rates.get_export_price_at(dt_util.now())
+
+            # Feature 067: Update rolling acquisition cost from observed charging telemetry
+            # strictly BEFORE building FSMContext so the solver sees the live cost basis.
+            self._update_dynamic_acquisition_cost(
+                now=dt_util.utcnow(),
+                soc=soc,
+                battery_p=battery_p,
+                solar_p=solar_p,
+                load_p=load_p,
+                grid_p=grid_p,
+                current_price=current_price,
+            )
 
             fsm_context = FSMContext(
                 soc=soc,
