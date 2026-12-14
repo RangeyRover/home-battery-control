@@ -120,6 +120,8 @@ class LinearBatteryController:
         export_margin: float = 0.0,
         guard_deadline_steps: list[int] | None = None,
         export_credibility_weights: list[float] | None = None,
+        pre_peak_step: int | None = None,
+        pre_peak_option_value: float = 0.0,
     ):
         # Keep the public controller contract; all energies below are kWh/5 min.
         n = len(price_buy)
@@ -209,6 +211,13 @@ class LinearBatteryController:
         terminal_value = max(0.0, acquisition_cost,
                              (statistics.median(price_buy)+acquisition_cost)/2)
         obj[b+n] = -terminal_value
+        if (
+            pre_peak_step is not None
+            and 0 < pre_peak_step < n
+            and math.isfinite(pre_peak_option_value)
+            and pre_peak_option_value > 0.0
+        ):
+            obj[b + pre_peak_step] -= float(pre_peak_option_value)
         reserve = capacity * reserve_soc / 100
         for i in range(n+1):
             reachable = current + i*charge_limit*eta_in
@@ -467,6 +476,8 @@ class LinearBatteryStateMachine(BatteryStateMachine):
                     export_margin=float(context.config.get("export_margin", 0.0)),
                     guard_deadline_steps=si.guard_deadline_steps,
                     export_credibility_weights=si.export_credibility_weights,
+                    pre_peak_step=si.pre_peak_step,
+                    pre_peak_option_value=si.pre_peak_option_value,
                 )
             )
         except Exception as e:

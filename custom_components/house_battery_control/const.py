@@ -146,6 +146,8 @@ STATE_ERROR = "ERROR"
 
 # LP Solver Constants
 SOLVER_TOLERANCE_KWH = 0.1
+CONF_PRE_PEAK_OPTION_VALUE = "pre_peak_option_value"
+DEFAULT_PRE_PEAK_OPTION_VALUE = 0.08
 
 # Attributes
 ATTR_STATE_REASON = "reason"

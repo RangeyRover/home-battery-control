@@ -45,6 +45,7 @@ from .const import (
     CONF_LOAD_TODAY_ENTITY,
     CONF_NO_IMPORT_PERIODS,
     CONF_OBSERVATION_MODE,
+    CONF_PRE_PEAK_OPTION_VALUE,
     CONF_PRICING_MODE,
     CONF_RESERVE_SOC,
     CONF_ROUND_TRIP_EFFICIENCY,
@@ -63,6 +64,7 @@ from .const import (
     DEFAULT_GUARD_RENEWABLES_THRESHOLD,
     DEFAULT_GUARD_TRIGGER_MODE,
     DEFAULT_LOAD_CACHE_TTL,
+    DEFAULT_PRE_PEAK_OPTION_VALUE,
     DEFAULT_ROUND_TRIP_EFFICIENCY,
     DEFAULT_SCAN_INTERVAL,
     DEFAULT_SETTLEMENT_SECOND,
@@ -505,6 +507,8 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
         current_export_price: float,
         guard_deadline_steps: list[int] | None = None,
         export_credibility_weights: list[float] | None = None,
+        pre_peak_step: int | None = None,
+        pre_peak_option_value: float = 0.0,
     ) -> SolverInputs:
         n = len(rates_list) if rates_list else 288
 
@@ -598,6 +602,8 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
             no_import_steps=no_import_steps,
             guard_deadline_steps=guard_deadline_steps,
             export_credibility_weights=export_credibility_weights,
+            pre_peak_step=pre_peak_step,
+            pre_peak_option_value=pre_peak_option_value,
         )
 
     async def _async_update_data(self) -> dict[str, Any]:
@@ -815,6 +821,32 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                 pricing_mode=pricing_mode,
             )
 
+            # Feature 069: Resolve upcoming pre-peak stored-energy option value step
+            pre_peak_step: int | None = None
+            pre_peak_option_value = 0.0
+            if pricing_mode != PRICING_MODE_FIXED_TOU and rates_timeline:
+                raw_opt_val = float(
+                    self.config.get(CONF_PRE_PEAK_OPTION_VALUE, DEFAULT_PRE_PEAK_OPTION_VALUE)
+                )
+                if raw_opt_val > 0.0:
+                    daytime_deadline = self.config.get(
+                        CONF_GUARD_DAYTIME_DEADLINE, DEFAULT_GUARD_DAYTIME_DEADLINE
+                    )
+                    try:
+                        candidate_steps = self.renewables_guard.resolve_deadline_steps(
+                            rates=rates_timeline,
+                            deadlines=[daytime_deadline],
+                            base_time=rates_timeline[0]["start"],
+                        )
+                        n_horizon = len(extended_rates_timeline) if extended_rates_timeline else 288
+                        for step_idx in candidate_steps:
+                            if 0 < step_idx < n_horizon:
+                                pre_peak_step = step_idx
+                                pre_peak_option_value = raw_opt_val
+                                break
+                    except Exception as e:
+                        _LOGGER.debug("Pre-peak step resolution skipped: %s", e)
+
             fsm_context = FSMContext(
                 soc=soc,
                 solar_production=solar_p,
@@ -846,6 +878,8 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                     current_export_price=current_export_price,
                     guard_deadline_steps=guard_deadline_steps,
             export_credibility_weights=export_credibility_weights,
+            pre_peak_step=pre_peak_step,
+            pre_peak_option_value=pre_peak_option_value,
                 ),
             )
             # Run decision logic in background thread
