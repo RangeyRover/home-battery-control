@@ -43,12 +43,14 @@ from .const import (
     CONF_LOAD_SENSITIVITY_HIGH_TEMP,
     CONF_LOAD_SENSITIVITY_LOW_TEMP,
     CONF_LOAD_TODAY_ENTITY,
+    CONF_MAX_GRID_CHARGE_PRICE,
     CONF_NO_IMPORT_PERIODS,
     CONF_OBSERVATION_MODE,
     CONF_PRE_PEAK_OPTION_VALUE,
     CONF_PRE_PEAK_TIME,
     CONF_PRICING_MODE,
     CONF_RESERVE_SOC,
+    CONF_RESERVE_SOC_ENTITY,
     CONF_ROUND_TRIP_EFFICIENCY,
     CONF_SOLAR_ENTITY,
     CONF_SOLCAST_TODAY_ENTITY,
@@ -65,6 +67,7 @@ from .const import (
     DEFAULT_GUARD_RENEWABLES_THRESHOLD,
     DEFAULT_GUARD_TRIGGER_MODE,
     DEFAULT_LOAD_CACHE_TTL,
+    DEFAULT_MAX_GRID_CHARGE_PRICE,
     DEFAULT_PRE_PEAK_OPTION_VALUE,
     DEFAULT_PRE_PEAK_TIME,
     DEFAULT_ROUND_TRIP_EFFICIENCY,
@@ -196,6 +199,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
             self.config.get(CONF_CURRENT_EXPORT_PRICE_ENTITY),
             self.config.get(CONF_IMPORT_PRICE_ENTITY),
             self.config.get(CONF_EXPORT_PRICE_ENTITY),
+            self.config.get(CONF_RESERVE_SOC_ENTITY),
         ]
 
         self._unsub_listeners: list[Any] = []
@@ -460,6 +464,21 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
             rows.append([row.get(col, "—") for col in columns])
 
         return {"columns": columns, "rows": rows}
+
+    def _get_effective_reserve_soc(self) -> float:
+        """Resolve live reserve SoC from configured entity, falling back to static config."""
+        fallback = float(self.config.get(CONF_RESERVE_SOC, 0.0))
+        entity_id = self.config.get(CONF_RESERVE_SOC_ENTITY)
+        if entity_id:
+            state = self.hass.states.get(entity_id)
+            if state is not None and state.state not in ("unknown", "unavailable", ""):
+                try:
+                    val = float(state.state)
+                    if 0.0 <= val <= 100.0:
+                        return val
+                except (TypeError, ValueError):
+                    pass
+        return fallback
 
     def _build_telemetry_payload(self) -> dict[str, Any]:
         """Build the lightweight telemetry payload for continuous background polling."""
@@ -849,6 +868,8 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                     except Exception as e:
                         _LOGGER.debug("Pre-peak step resolution skipped: %s", e)
 
+            effective_reserve_soc = self._get_effective_reserve_soc()
+
             fsm_context = FSMContext(
                 soc=soc,
                 solar_production=solar_p,
@@ -862,7 +883,8 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                     "capacity_kwh": self.config.get(CONF_BATTERY_CAPACITY, 27.0),
                     "battery_rate_max": self.config.get(CONF_BATTERY_CHARGE_RATE_MAX, 6.3),
                     "inverter_limit": self.config.get(CONF_INVERTER_LIMIT_MAX, 10.0),
-                    "reserve_soc": self.config.get(CONF_RESERVE_SOC, 0.0),
+                    "reserve_soc": effective_reserve_soc,
+                    "max_grid_charge_price": float(self.config.get(CONF_MAX_GRID_CHARGE_PRICE, DEFAULT_MAX_GRID_CHARGE_PRICE)),
                     "no_import_periods": self.config.get(CONF_NO_IMPORT_PERIODS, ""),
                     "export_margin": float(self.config.get(CONF_EXPORT_MARGIN, DEFAULT_EXPORT_MARGIN)),
                     "round_trip_efficiency": float(self.config.get(CONF_ROUND_TRIP_EFFICIENCY, DEFAULT_ROUND_TRIP_EFFICIENCY)),
@@ -928,10 +950,13 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                     "charge_rate_max": self.config.get(CONF_BATTERY_CHARGE_RATE_MAX, 6.3),
                     "inverter_limit": self.config.get(CONF_INVERTER_LIMIT_MAX, 10.0),
                     "round_trip_efficiency": fsm_context.config.get("round_trip_efficiency", 0.90),
-                    "reserve_soc": self.config.get(CONF_RESERVE_SOC, 0.0),
+                    "reserve_soc": effective_reserve_soc,
+                    "max_grid_charge_price": float(self.config.get(CONF_MAX_GRID_CHARGE_PRICE, DEFAULT_MAX_GRID_CHARGE_PRICE)),
                 },
                 "acquisition_cost": round(self.acquisition_cost, 6),
                 "export_credibility": self.export_credibility.diagnostics(now=now_utc),
+                # Feature 070: Effective Live Reserve SoC
+                "reserve_soc": round(effective_reserve_soc, 1),
                 "result": {
                     "state": fsm_result.state,
                     "limit_kw": fsm_result.limit_kw,
@@ -1057,6 +1082,8 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                 "solve_seconds_max_24h": solve_seconds_max_24h,
                 # Feature 068: Export Forecast Realization Credibility
                 "export_credibility": self.export_credibility.diagnostics(now=now_utc),
+                # Feature 070: Effective Live Reserve SoC
+                "reserve_soc": round(effective_reserve_soc, 1),
             }
         except Exception as err:
             raise UpdateFailed(f"Error in HBC update cycle: {err}")

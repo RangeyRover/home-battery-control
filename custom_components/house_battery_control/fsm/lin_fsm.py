@@ -4,11 +4,11 @@ lin_fsm.py — LP FSM (SciPy HiGHS)
 Implements all system requirements from specs/03-lp-fsm-system/system_requirements.md.
 """
 try:
-    from ..const import SOLVER_TOLERANCE_KWH
+    from ..const import RESERVE_SOC_DEADBAND_PCT, SOLVER_TOLERANCE_KWH
     from .base import BatteryStateMachine, FSMContext, FSMResult
 except ImportError:
     from base import BatteryStateMachine, FSMContext, FSMResult
-    from const import SOLVER_TOLERANCE_KWH
+    from const import RESERVE_SOC_DEADBAND_PCT, SOLVER_TOLERANCE_KWH
 
 import logging
 import math
@@ -122,6 +122,7 @@ class LinearBatteryController:
         export_credibility_weights: list[float] | None = None,
         pre_peak_step: int | None = None,
         pre_peak_option_value: float = 0.0,
+        max_grid_charge_price: float = 0.0,
     ):
         # Keep the public controller contract; all energies below are kWh/5 min.
         n = len(price_buy)
@@ -183,6 +184,12 @@ class LinearBatteryController:
         integrality = np.zeros(size)
         blocked = no_import_steps or set()
         weights = export_credibility_weights
+        charge_price_cap = (
+            float(max_grid_charge_price)
+            if math.isfinite(max_grid_charge_price) and max_grid_charge_price > 0.0
+            else 0.0
+        )
+        max_charge_per_step: list[float] = []
         for i in range(n):
             surplus = max(0.0, -energy[i])
             deficit = max(0.0, energy[i])
@@ -200,7 +207,19 @@ class LinearBatteryController:
             eff_sell = price_sell[i] * w_exp
             obj[dg+i] = eff_sell - export_margin
             obj[s+i] = -price_sell[i]
-            bounds[g+i] = (0, 0 if i in blocked else deficit+charge_limit)
+            grid_charge_blocked = (i in blocked) or (
+                charge_price_cap > 0.0 and price_buy[i] > charge_price_cap
+            )
+            if i in blocked:
+                g_upper = 0.0
+            elif grid_charge_blocked:
+                g_upper = deficit
+            else:
+                g_upper = deficit + charge_limit
+            bounds[g+i] = (0, g_upper)
+            max_charge_per_step.append(
+                min(charge_limit, surplus) if grid_charge_blocked else charge_limit
+            )
             bounds[c+i] = (0, charge_limit)
             bounds[dh+i] = (-min(deficit, dis_limit), 0)
             bounds[dg+i] = (-dis_limit, 0) if eff_sell > max(0, export_margin) else (0, 0)
@@ -219,14 +238,23 @@ class LinearBatteryController:
         ):
             obj[b + pre_peak_step] -= float(pre_peak_option_value)
         reserve = capacity * reserve_soc / 100
+        deadband_kwh = capacity * (RESERVE_SOC_DEADBAND_PCT / 100.0)
+        effective_reserve = (
+            current if 0.0 < (reserve - current) <= deadband_kwh else reserve
+        )
+        reachable_at = [current]
+        for i in range(n):
+            reachable_at.append(
+                min(capacity, reachable_at[-1] + max_charge_per_step[i] * eta_in)
+            )
         for i in range(n+1):
-            reachable = current + i*charge_limit*eta_in
-            bounds[b+i] = (min(reserve, reachable), capacity)
+            bounds[b+i] = (min(effective_reserve, reachable_at[i]), capacity)
+
         target_cap = capacity * max(0.0, min(100.0, float(getattr(self, "guard_target_soc", 100.0)))) / 100.0
         for deadline in guard_deadline_steps or []:
             if 0 < deadline <= n:
                 lower, upper = bounds[b+deadline]
-                reachable = min(target_cap, current+deadline*charge_limit*eta_in)
+                reachable = min(target_cap, reachable_at[deadline])
                 bounds[b+deadline] = (max(lower, reachable-SOLVER_TOLERANCE_KWH), upper)
 
         eq = lil_matrix((2*n+1, size))
@@ -478,6 +506,7 @@ class LinearBatteryStateMachine(BatteryStateMachine):
                     export_credibility_weights=si.export_credibility_weights,
                     pre_peak_step=si.pre_peak_step,
                     pre_peak_option_value=si.pre_peak_option_value,
+                    max_grid_charge_price=float(context.config.get("max_grid_charge_price", 0.0)),
                 )
             )
         except Exception as e:

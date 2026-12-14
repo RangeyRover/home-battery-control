@@ -65,6 +65,7 @@ from .const import (
     CONF_LOAD_SENSITIVITY_HIGH_TEMP,
     CONF_LOAD_SENSITIVITY_LOW_TEMP,
     CONF_LOAD_TODAY_ENTITY,
+    CONF_MAX_GRID_CHARGE_PRICE,
     CONF_MIRAGE_EXPORT_CAP,
     CONF_MIRAGE_IMPORT_CAP,
     CONF_NO_IMPORT_PERIODS,
@@ -72,6 +73,7 @@ from .const import (
     CONF_PANEL_ADMIN_ONLY,
     CONF_PRICING_MODE,
     CONF_RESERVE_SOC,
+    CONF_RESERVE_SOC_ENTITY,
     CONF_ROUND_TRIP_EFFICIENCY,
     CONF_SCRIPT_CHARGE,
     CONF_SCRIPT_CHARGE_STOP,
@@ -97,6 +99,7 @@ from .const import (
     DEFAULT_GUARD_TRIGGER_MODE,
     DEFAULT_INVERTER_LIMIT,
     DEFAULT_LOAD_CACHE_TTL,
+    DEFAULT_MAX_GRID_CHARGE_PRICE,
     DEFAULT_MIRAGE_EXPORT_CAP,
     DEFAULT_MIRAGE_IMPORT_CAP,
     DEFAULT_PANEL_ADMIN_ONLY,
@@ -409,6 +412,20 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 CONF_SOLVER_TIME_BUDGET, default=DEFAULT_SOLVER_TIME_BUDGET
             ): NumberSelector(
                 NumberSelectorConfig(min=1.0, max=60.0, step=1.0, mode=NumberSelectorMode.BOX, unit_of_measurement="s")
+            ),
+            vol.Optional(
+                CONF_RESERVE_SOC_ENTITY,
+                description={"suggested_value": self._data.get(CONF_RESERVE_SOC_ENTITY)},
+            ): EntitySelector(
+                EntitySelectorConfig(domain=["number", "input_number", "sensor"])
+            ),
+            vol.Optional(
+                CONF_MAX_GRID_CHARGE_PRICE,
+                default=self._data.get(
+                    CONF_MAX_GRID_CHARGE_PRICE, DEFAULT_MAX_GRID_CHARGE_PRICE
+                ),
+            ): NumberSelector(
+                NumberSelectorConfig(min=0.0, max=5.0, step=0.05, mode=NumberSelectorMode.BOX)
             ),
         }
 
@@ -858,6 +875,20 @@ class HBCOptionsFlowHandler(config_entries.OptionsFlow):
                 default=self._data.get(CONF_SOLVER_TIME_BUDGET, DEFAULT_SOLVER_TIME_BUDGET),
             ): NumberSelector(
                 NumberSelectorConfig(min=1.0, max=60.0, step=1.0, mode=NumberSelectorMode.BOX, unit_of_measurement="s")
+            ),
+            vol.Optional(
+                CONF_RESERVE_SOC_ENTITY,
+                description={"suggested_value": self._data.get(CONF_RESERVE_SOC_ENTITY)},
+            ): EntitySelector(
+                EntitySelectorConfig(domain=["number", "input_number", "sensor"])
+            ),
+            vol.Optional(
+                CONF_MAX_GRID_CHARGE_PRICE,
+                default=self._data.get(
+                    CONF_MAX_GRID_CHARGE_PRICE, DEFAULT_MAX_GRID_CHARGE_PRICE
+                ),
+            ): NumberSelector(
+                NumberSelectorConfig(min=0.0, max=5.0, step=0.05, mode=NumberSelectorMode.BOX)
             ),
         }
 
