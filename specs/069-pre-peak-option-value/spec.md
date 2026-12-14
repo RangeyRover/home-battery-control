@@ -24,7 +24,7 @@ As a result, the LP solver charges only enough energy to survive the forecast ev
 
 ## Functional Requirements
 
-- **FR-001**: Define `CONF_PRE_PEAK_OPTION_VALUE = "pre_peak_option_value"` and `DEFAULT_PRE_PEAK_OPTION_VALUE = 0.08` in `const.py`.
+- **FR-001**: Define `CONF_PRE_PEAK_OPTION_VALUE = "pre_peak_option_value"`, `DEFAULT_PRE_PEAK_OPTION_VALUE = 0.08`, `CONF_PRE_PEAK_TIME = "pre_peak_time"`, and `DEFAULT_PRE_PEAK_TIME = "16:00"` in `const.py` (decoupled from legacy `CONF_GUARD_DAYTIME_DEADLINE` values).
 - **FR-002**: Add optional `pre_peak_step: int | None = None` and `pre_peak_option_value: float = 0.0` to `SolverInputs` (`fsm/base.py`) and `LinearBatteryController.propose_state_of_charge(...)` (`fsm/lin_fsm.py`).
 - **FR-003**: In `LinearBatteryController.propose_state_of_charge(...)`, when `pre_peak_step is not None` and `0 < pre_peak_step < n` and `math.isfinite(pre_peak_option_value)` and `pre_peak_option_value > 0.0`, apply `obj[b + pre_peak_step] -= pre_peak_option_value`.
 - **FR-004**: In `HBCDataUpdateCoordinator._async_update_data()`, resolve the first upcoming non-synthetic step matching `CONF_GUARD_DAYTIME_DEADLINE` (`16:00`) where `0 < step < len(extended_rates_timeline)` and pass `pre_peak_step` and `pre_peak_option_value` into `_build_solver_inputs(...)` (skipping if `pricing_mode == PRICING_MODE_FIXED_TOU` or `pre_peak_option_value <= 0`).

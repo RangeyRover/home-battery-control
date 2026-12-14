@@ -46,6 +46,7 @@ from .const import (
     CONF_NO_IMPORT_PERIODS,
     CONF_OBSERVATION_MODE,
     CONF_PRE_PEAK_OPTION_VALUE,
+    CONF_PRE_PEAK_TIME,
     CONF_PRICING_MODE,
     CONF_RESERVE_SOC,
     CONF_ROUND_TRIP_EFFICIENCY,
@@ -65,6 +66,7 @@ from .const import (
     DEFAULT_GUARD_TRIGGER_MODE,
     DEFAULT_LOAD_CACHE_TTL,
     DEFAULT_PRE_PEAK_OPTION_VALUE,
+    DEFAULT_PRE_PEAK_TIME,
     DEFAULT_ROUND_TRIP_EFFICIENCY,
     DEFAULT_SCAN_INTERVAL,
     DEFAULT_SETTLEMENT_SECOND,
@@ -829,13 +831,13 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                     self.config.get(CONF_PRE_PEAK_OPTION_VALUE, DEFAULT_PRE_PEAK_OPTION_VALUE)
                 )
                 if raw_opt_val > 0.0:
-                    daytime_deadline = self.config.get(
-                        CONF_GUARD_DAYTIME_DEADLINE, DEFAULT_GUARD_DAYTIME_DEADLINE
+                    pre_peak_time = self.config.get(
+                        CONF_PRE_PEAK_TIME, DEFAULT_PRE_PEAK_TIME
                     )
                     try:
                         candidate_steps = self.renewables_guard.resolve_deadline_steps(
                             rates=rates_timeline,
-                            deadlines=[daytime_deadline],
+                            deadlines=[pre_peak_time],
                             base_time=rates_timeline[0]["start"],
                         )
                         n_horizon = len(extended_rates_timeline) if extended_rates_timeline else 288
