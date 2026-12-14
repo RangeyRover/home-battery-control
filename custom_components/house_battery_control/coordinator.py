@@ -74,6 +74,7 @@ from .const import (
     PRICING_MODE_AMBER,
 )
 from .execute import PowerwallExecutor
+from .export_credibility import ExportCredibilityTracker
 from .fsm.base import FSMContext, SolverInputs
 from .fsm.lin_fsm import (
     LinearBatteryStateMachine,
@@ -177,6 +178,8 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
 
         # Feature 055: Low Renewables Guard (persisted across cycles for hysteresis)
         self.renewables_guard = RenewablesGuard()
+        # Feature 068: Empirical Export Forecast Realization ("Cry Wolf") Tracker
+        self.export_credibility = ExportCredibilityTracker()
 
         # Set up state tracking for immediate FSM recalculation
         telemetry_entities = [
@@ -216,6 +219,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
             if data:
                 # The Store legacy payload might still have 'cumulative_cost', but we only care about acquisition now
                 self.acquisition_cost = data.get("acquisition_cost", 0.10)
+                self.export_credibility.load_from_dict(data.get("export_credibility"))
             else:
                 self.acquisition_cost = 0.10
             self._last_saved_acquisition = self.acquisition_cost
@@ -235,6 +239,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
             self.store.async_delay_save(
                 lambda: {
                     "acquisition_cost": self.acquisition_cost,
+                    "export_credibility": self.export_credibility.to_dict(),
                 },
                 60,
             )
@@ -478,6 +483,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
             "renewables_guard_active": self.data.get("renewables_guard_active", False),
             "renewables_avg": self.data.get("renewables_avg"),
             "guard_triggers": self.data.get("guard_triggers", []),
+            "export_credibility": self.data.get("export_credibility"),
         }
 
     def _resolve_deadlines_to_steps(
@@ -498,6 +504,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
         current_price: float,
         current_export_price: float,
         guard_deadline_steps: list[int] | None = None,
+        export_credibility_weights: list[float] | None = None,
     ) -> SolverInputs:
         n = len(rates_list) if rates_list else 288
 
@@ -590,6 +597,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
             pv_kwh=pv_kwh,
             no_import_steps=no_import_steps,
             guard_deadline_steps=guard_deadline_steps,
+            export_credibility_weights=export_credibility_weights,
         )
 
     async def _async_update_data(self) -> dict[str, Any]:
@@ -791,6 +799,22 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                 current_price=current_price,
             )
 
+            # Feature 068: Observe live export realization & build credibility weights
+            if not hasattr(self, "export_credibility"):
+                self.export_credibility = ExportCredibilityTracker()
+            now_utc = dt_util.utcnow()
+            credibility_updated = self.export_credibility.observe_and_update(
+                now=now_utc,
+                rates_timeline=rates_timeline,
+                current_export_price=current_export_price,
+                pricing_mode=pricing_mode,
+            )
+            export_credibility_weights = self.export_credibility.build_weights(
+                rates_timeline=extended_rates_timeline,
+                now=now_utc,
+                pricing_mode=pricing_mode,
+            )
+
             fsm_context = FSMContext(
                 soc=soc,
                 solar_production=solar_p,
@@ -821,6 +845,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                     current_price=current_price,
                     current_export_price=current_export_price,
                     guard_deadline_steps=guard_deadline_steps,
+            export_credibility_weights=export_credibility_weights,
                 ),
             )
             # Run decision logic in background thread
@@ -870,6 +895,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                     "reserve_soc": self.config.get(CONF_RESERVE_SOC, 0.0),
                 },
                 "acquisition_cost": round(self.acquisition_cost, 6),
+                "export_credibility": self.export_credibility.diagnostics(now=now_utc),
                 "result": {
                     "state": fsm_result.state,
                     "limit_kw": fsm_result.limit_kw,
@@ -917,12 +943,13 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
             # Save to persistent storage if values drifted significantly since last save
             acq_drift = abs(self.acquisition_cost - self._last_saved_acquisition)
 
-            if self._costs_loaded and acq_drift >= 0.0001:
+            if self._costs_loaded and (acq_drift >= 0.0001 or credibility_updated):
                 self._last_saved_acquisition = self.acquisition_cost
 
                 self.store.async_delay_save(
                     lambda: {
-                        "acquisition_cost": self.acquisition_cost
+                        "acquisition_cost": self.acquisition_cost,
+                        "export_credibility": self.export_credibility.to_dict(),
                     },
                     delay=1.0
                 )
@@ -992,6 +1019,8 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                 # Feature 063 US4: Solver Telemetry
                 "solver_stats": solver_stats,
                 "solve_seconds_max_24h": solve_seconds_max_24h,
+                # Feature 068: Export Forecast Realization Credibility
+                "export_credibility": self.export_credibility.diagnostics(now=now_utc),
             }
         except Exception as err:
             raise UpdateFailed(f"Error in HBC update cycle: {err}")

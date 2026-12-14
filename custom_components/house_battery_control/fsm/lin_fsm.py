@@ -119,6 +119,7 @@ class LinearBatteryController:
         no_import_steps: set[int] | None = None,
         export_margin: float = 0.0,
         guard_deadline_steps: list[int] | None = None,
+        export_credibility_weights: list[float] | None = None,
     ):
         # Keep the public controller contract; all energies below are kWh/5 min.
         n = len(price_buy)
@@ -179,16 +180,28 @@ class LinearBatteryController:
         bounds = [(0.0, 0.0)] * size
         integrality = np.zeros(size)
         blocked = no_import_steps or set()
+        weights = export_credibility_weights
         for i in range(n):
             surplus = max(0.0, -energy[i])
             deficit = max(0.0, energy[i])
             obj[g+i] = price_buy[i]
-            obj[dg+i] = price_sell[i] - export_margin
+            w_exp = 1.0
+            if (
+                i > 0
+                and weights is not None
+                and i < len(weights)
+                and math.isfinite(weights[i])
+                and 0.0 < weights[i] <= 1.0
+                and price_sell[i] > 0.0
+            ):
+                w_exp = float(weights[i])
+            eff_sell = price_sell[i] * w_exp
+            obj[dg+i] = eff_sell - export_margin
             obj[s+i] = -price_sell[i]
             bounds[g+i] = (0, 0 if i in blocked else deficit+charge_limit)
             bounds[c+i] = (0, charge_limit)
             bounds[dh+i] = (-min(deficit, dis_limit), 0)
-            bounds[dg+i] = (-dis_limit, 0) if price_sell[i] > max(0, export_margin) else (0, 0)
+            bounds[dg+i] = (-dis_limit, 0) if eff_sell > max(0, export_margin) else (0, 0)
             bounds[s+i] = (0, surplus)
             bounds[z+i] = bounds[w+i] = (0, 1)
 
@@ -453,6 +466,7 @@ class LinearBatteryStateMachine(BatteryStateMachine):
                     no_import_steps=no_import_steps if no_import_steps else None,
                     export_margin=float(context.config.get("export_margin", 0.0)),
                     guard_deadline_steps=si.guard_deadline_steps,
+                    export_credibility_weights=si.export_credibility_weights,
                 )
             )
         except Exception as e:

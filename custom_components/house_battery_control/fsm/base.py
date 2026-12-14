@@ -12,6 +12,7 @@ class SolverInputs:
     pv_kwh: list[float]                     # 288 solar values (kWh per 5-min step)
     no_import_steps: set[int] | None = None # blocked step indices
     guard_deadline_steps: list[int] | None = None  # Step indices targeting guard SoC
+    export_credibility_weights: list[float] | None = None  # Feature 068 per-step export weights
 
 
 @dataclass
