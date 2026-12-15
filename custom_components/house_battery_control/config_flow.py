@@ -71,6 +71,7 @@ from .const import (
     CONF_NO_IMPORT_PERIODS,
     CONF_OBSERVATION_MODE,
     CONF_PANEL_ADMIN_ONLY,
+    CONF_PRE_PEAK_OPTION_VALUE,
     CONF_PRICING_MODE,
     CONF_RESERVE_SOC,
     CONF_RESERVE_SOC_ENTITY,
@@ -103,6 +104,7 @@ from .const import (
     DEFAULT_MIRAGE_EXPORT_CAP,
     DEFAULT_MIRAGE_IMPORT_CAP,
     DEFAULT_PANEL_ADMIN_ONLY,
+    DEFAULT_PRE_PEAK_OPTION_VALUE,
     DEFAULT_RESERVE_SOC,
     DEFAULT_ROUND_TRIP_EFFICIENCY,
     DEFAULT_SOLCAST_TODAY,
@@ -426,6 +428,14 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 ),
             ): NumberSelector(
                 NumberSelectorConfig(min=0.0, max=5.0, step=0.05, mode=NumberSelectorMode.BOX)
+            ),
+            vol.Optional(
+                CONF_PRE_PEAK_OPTION_VALUE,
+                default=self._data.get(
+                    CONF_PRE_PEAK_OPTION_VALUE, DEFAULT_PRE_PEAK_OPTION_VALUE
+                ),
+            ): NumberSelector(
+                NumberSelectorConfig(min=0.0, max=0.50, step=0.01, mode=NumberSelectorMode.BOX)
             ),
         }
 
@@ -889,6 +899,14 @@ class HBCOptionsFlowHandler(config_entries.OptionsFlow):
                 ),
             ): NumberSelector(
                 NumberSelectorConfig(min=0.0, max=5.0, step=0.05, mode=NumberSelectorMode.BOX)
+            ),
+            vol.Optional(
+                CONF_PRE_PEAK_OPTION_VALUE,
+                default=self._data.get(
+                    CONF_PRE_PEAK_OPTION_VALUE, DEFAULT_PRE_PEAK_OPTION_VALUE
+                ),
+            ): NumberSelector(
+                NumberSelectorConfig(min=0.0, max=0.50, step=0.01, mode=NumberSelectorMode.BOX)
             ),
         }
 

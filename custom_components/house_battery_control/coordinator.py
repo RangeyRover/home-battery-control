@@ -528,6 +528,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
         current_export_price: float,
         guard_deadline_steps: list[int] | None = None,
         export_credibility_weights: list[float] | None = None,
+        import_credibility_weights: list[float] | None = None,
         pre_peak_step: int | None = None,
         pre_peak_option_value: float = 0.0,
     ) -> SolverInputs:
@@ -623,6 +624,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
             no_import_steps=no_import_steps,
             guard_deadline_steps=guard_deadline_steps,
             export_credibility_weights=export_credibility_weights,
+            import_credibility_weights=import_credibility_weights,
             pre_peak_step=pre_peak_step,
             pre_peak_option_value=pre_peak_option_value,
         )
@@ -835,8 +837,14 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                 rates_timeline=rates_timeline,
                 current_export_price=current_export_price,
                 pricing_mode=pricing_mode,
+                current_import_price=current_price,
             )
             export_credibility_weights = self.export_credibility.build_weights(
+                rates_timeline=extended_rates_timeline,
+                now=now_utc,
+                pricing_mode=pricing_mode,
+            )
+            import_credibility_weights = self.export_credibility.build_import_weights(
                 rates_timeline=extended_rates_timeline,
                 now=now_utc,
                 pricing_mode=pricing_mode,
@@ -902,6 +910,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                     current_export_price=current_export_price,
                     guard_deadline_steps=guard_deadline_steps,
             export_credibility_weights=export_credibility_weights,
+            import_credibility_weights=import_credibility_weights,
             pre_peak_step=pre_peak_step,
             pre_peak_option_value=pre_peak_option_value,
                 ),

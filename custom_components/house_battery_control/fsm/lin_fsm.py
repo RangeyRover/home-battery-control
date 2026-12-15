@@ -120,6 +120,7 @@ class LinearBatteryController:
         export_margin: float = 0.0,
         guard_deadline_steps: list[int] | None = None,
         export_credibility_weights: list[float] | None = None,
+        import_credibility_weights: list[float] | None = None,
         pre_peak_step: int | None = None,
         pre_peak_option_value: float = 0.0,
         max_grid_charge_price: float = 0.0,
@@ -184,6 +185,7 @@ class LinearBatteryController:
         integrality = np.zeros(size)
         blocked = no_import_steps or set()
         weights = export_credibility_weights
+        imp_weights = import_credibility_weights
         charge_price_cap = (
             float(max_grid_charge_price)
             if math.isfinite(max_grid_charge_price) and max_grid_charge_price > 0.0
@@ -193,7 +195,17 @@ class LinearBatteryController:
         for i in range(n):
             surplus = max(0.0, -energy[i])
             deficit = max(0.0, energy[i])
-            obj[g+i] = price_buy[i]
+            w_imp = 1.0
+            if (
+                i > 0
+                and imp_weights is not None
+                and i < len(imp_weights)
+                and math.isfinite(imp_weights[i])
+                and 1.0 <= imp_weights[i] <= 1.50
+                and price_buy[i] > 0.0
+            ):
+                w_imp = float(imp_weights[i])
+            obj[g+i] = price_buy[i] * w_imp
             w_exp = 1.0
             if (
                 i > 0
@@ -504,6 +516,7 @@ class LinearBatteryStateMachine(BatteryStateMachine):
                     export_margin=float(context.config.get("export_margin", 0.0)),
                     guard_deadline_steps=si.guard_deadline_steps,
                     export_credibility_weights=si.export_credibility_weights,
+                    import_credibility_weights=si.import_credibility_weights,
                     pre_peak_step=si.pre_peak_step,
                     pre_peak_option_value=si.pre_peak_option_value,
                     max_grid_charge_price=float(context.config.get("max_grid_charge_price", 0.0)),

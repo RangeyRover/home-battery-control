@@ -13,6 +13,7 @@ class SolverInputs:
     no_import_steps: set[int] | None = None # blocked step indices
     guard_deadline_steps: list[int] | None = None  # Step indices targeting guard SoC
     export_credibility_weights: list[float] | None = None  # Feature 068 per-step export weights
+    import_credibility_weights: list[float] | None = None  # Feature 071 per-step import weights
     pre_peak_step: int | None = None  # Feature 069 upcoming peak-entry step index
     pre_peak_option_value: float = 0.0  # Feature 069 soft $/kWh stored-energy option credit
 
