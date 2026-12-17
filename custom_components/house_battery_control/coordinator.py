@@ -940,7 +940,6 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                 "export_today": round(export_today, 2),
                 "current_price": current_price,
                 "current_export_price": current_export_price,
-                "rates": self.rates.get_rates(),
                 "rates": rates_timeline,
                 "weather": self.weather.get_forecast(),
                 "solar_forecast": solar_forecast,
