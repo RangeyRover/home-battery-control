@@ -11,6 +11,12 @@
                     "solar_entity": "Solar Production Power",
                     "grid_entity": "Grid Power",
                     "grid_power_invert": "Invert Grid Power (positive = export)"
+                },
+                "data_description": {
+                    "battery_soc_entity": "Usually in %",
+                    "battery_power_entity": "Power sensor (W or kW). Instantaneous rate of transfer.",
+                    "solar_entity": "Power sensor (W or kW). Instantaneous rate of transfer.",
+                    "grid_entity": "Power sensor (W or kW). Instantaneous rate of transfer."
                 }
             },
             "energy": {
@@ -20,22 +26,45 @@
                     "load_today_entity": "Load Today (kWh)",
                     "import_today_entity": "Grid Import Today (kWh)",
                     "export_today_entity": "Grid Export Today (kWh)",
-                    "load_high_temp_sensitivity": "Load sensitivity — high temp (kW/°C)",
-                    "load_low_temp_sensitivity": "Load sensitivity — low temp (kW/°C)",
-                    "load_high_temp_threshold": "High temperature threshold (°C)",
-                    "load_low_temp_threshold": "Low temperature threshold (°C)",
+                    "load_high_temp_sensitivity": "Load sensitivity \u2014 high temp (kW/\u00b0C)",
+                    "load_low_temp_sensitivity": "Load sensitivity \u2014 low temp (kW/\u00b0C)",
+                    "load_high_temp_threshold": "High temperature threshold (\u00b0C)",
+                    "load_low_temp_threshold": "Low temperature threshold (\u00b0C)",
+                    "load_cache_ttl_minutes": "Load History Cache TTL (minutes)",
                     "battery_capacity": "Battery Capacity (kWh)",
                     "battery_rate_max": "Max Charge/Discharge Rate (kW)",
                     "inverter_limit": "Inverter Limit (kW)",
                     "reserve_soc": "Reserve SoC (%)",
+                    "round_trip_efficiency": "Round-Trip Efficiency (0.50\u20131.00)",
+                    "export_margin": "Export Price Margin ($/kWh)",
+                    "solver_time_budget": "LP Solver Time Budget (seconds)",
                     "import_price_entity": "Import Price Forecast Entity (e.g. Amber General)",
                     "export_price_entity": "Export Price Forecast Entity (e.g. Amber Feed-in)",
-                    "use_amber_express": "Use Amber Express nested array format",
+                    "use_amber_express": "Use Amber Express advanced pricing (if detailed sensors configured)",
                     "current_import_price_entity": "Import Price Entity (e.g. Amber Express General Price Detailed) [Optional - Only if Amber Express used]",
                     "current_export_price_entity": "Export Price Entity (e.g. Amber Express Feed-in Price Detailed) [Optional - Only if Amber Express used]",
                     "weather_entity": "Weather Entity",
                     "solcast_today_entity": "Solcast Forecast Today (sensor)",
-                    "solcast_tomorrow_entity": "Solcast Forecast Tomorrow (sensor)"
+                    "solcast_tomorrow_entity": "Solcast Forecast Tomorrow (sensor)",
+                    "acq_cost_override": "Override Acquisition Cost (one-shot)",
+                    "acq_cost_override_value": "Acquisition Cost Override Value ($/kWh)"
+                },
+                "data_description": {
+                    "load_today_entity": "Energy sensor (Wh or kWh). Accumulated amount over time.",
+                    "import_today_entity": "Energy sensor (Wh or kWh). Accumulated amount over time.",
+                    "export_today_entity": "Energy sensor (Wh or kWh). Accumulated amount over time.",
+                    "solcast_today_entity": "Energy sensor (Wh or kWh). Accumulated amount over time.",
+                    "solcast_tomorrow_entity": "Energy sensor (Wh or kWh). Accumulated amount over time.",
+                    "export_margin": "Minimum profit margin above acquisition cost required to discharge to the grid ($/kWh).",
+                    "solver_time_budget": "Maximum wall-clock time allowed per 5-minute LP/MIP optimization cycle (1\u201360 s, default 30 s)."
+                }
+            },
+            "cost_tracking": {
+                "title": "Cost Tracking Details (Optional)",
+                "description": "OPTIONAL: Extract continuous realtime cumulative costs natively from the grid volume via your retailer. WARNING: These sensors MUST be native Amber Express settled-price entities. Generic predictive pricing models will not map mathematically to past periods.",
+                "data": {
+                    "tracker_import_price": "Amber Express Grid Import Settled Price ($/kWh)",
+                    "tracker_export_price": "Amber Express Grid Export Settled Price ($/kWh)"
                 }
             },
             "control": {
@@ -50,7 +79,36 @@
                     "script_discharge": "Script: Discharge to Grid",
                     "script_discharge_stop": "Script: Stop Discharging",
                     "panel_admin_only": "Panel Visible to Admins Only",
-                    "no_import_periods": "No-Import Periods (e.g. 15:00-21:00)"
+                    "no_import_periods": "No-Import Periods (e.g. 15:00-21:00)",
+                    "guard_renewables_threshold": "Guard: Renewables Threshold (%)",
+                    "guard_low_solar_threshold": "Guard: Low Solar Threshold (%)",
+                    "guard_peak_solar": "Guard: Peak Solar Reference (kWh)",
+                    "guard_trigger_mode": "Guard: Trigger Mode (OR/AND)",
+                    "guard_overnight_deadline": "Guard: Overnight Deadline",
+                    "guard_daytime_deadline": "Guard: Daytime Deadline",
+                    "spike_renewables_threshold": "Spike Guard: Max Credible Renewables (%)",
+                    "mirage_import_cap": "Spike Mirage: Import Price Cap ($/kWh)",
+                    "mirage_export_cap": "Spike Mirage: Export Price Cap ($/kWh)"
+                }
+            },
+            "pricing_mode": {
+                "title": "Pricing Mode",
+                "description": "Select how your electricity pricing is structured.",
+                "data": {
+                    "pricing_mode": "Pricing Mode"
+                }
+            },
+            "fixed_tou": {
+                "title": "Fixed Time-of-Use Schedule",
+                "description": "Configure your daily Fixed TOU rates and times. Use 24-hour HH:MM format for times.",
+                "data": {
+                    "fixed_tou_peak_start": "Peak Start Time (e.g. 16:00)",
+                    "fixed_tou_peak_end": "Peak End Time (e.g. 20:00)",
+                    "fixed_tou_peak_price": "Peak Price (c/kWh)",
+                    "fixed_tou_offpeak_start": "Off-Peak Start Time (e.g. 00:00)",
+                    "fixed_tou_offpeak_end": "Off-Peak End Time (e.g. 06:00)",
+                    "fixed_tou_offpeak_price": "Off-Peak Price (c/kWh)",
+                    "fixed_tou_shoulder_price": "Shoulder Price (c/kWh)"
                 }
             }
         }
@@ -61,8 +119,11 @@
                 "title": "House Battery Control Options",
                 "description": "Select a category to configure.",
                 "menu_options": {
+                    "pricing_mode": "Pricing Mode",
+                    "fixed_tou": "Fixed Time-of-Use Schedule",
                     "manual": "Telemetry (Power Sensors)",
                     "energy": "Energy & Metrics",
+                    "cost_tracking": "Cost Tracking Details",
                     "control": "Control Services"
                 }
             },
@@ -76,6 +137,12 @@
                     "solar_entity": "Solar Production Power",
                     "grid_entity": "Grid Power",
                     "grid_power_invert": "Invert Grid Power (positive = export)"
+                },
+                "data_description": {
+                    "battery_soc_entity": "Usually in %",
+                    "battery_power_entity": "Power sensor (W or kW). Instantaneous rate of transfer.",
+                    "solar_entity": "Power sensor (W or kW). Instantaneous rate of transfer.",
+                    "grid_entity": "Power sensor (W or kW). Instantaneous rate of transfer."
                 }
             },
             "energy": {
@@ -85,22 +152,45 @@
                     "load_today_entity": "Load Today (kWh)",
                     "import_today_entity": "Grid Import Today (kWh)",
                     "export_today_entity": "Grid Export Today (kWh)",
-                    "load_high_temp_sensitivity": "Load sensitivity — high temp (kW/°C)",
-                    "load_low_temp_sensitivity": "Load sensitivity — low temp (kW/°C)",
-                    "load_high_temp_threshold": "High temperature threshold (°C)",
-                    "load_low_temp_threshold": "Low temperature threshold (°C)",
+                    "load_high_temp_sensitivity": "Load sensitivity \u2014 high temp (kW/\u00b0C)",
+                    "load_low_temp_sensitivity": "Load sensitivity \u2014 low temp (kW/\u00b0C)",
+                    "load_high_temp_threshold": "High temperature threshold (\u00b0C)",
+                    "load_low_temp_threshold": "Low temperature threshold (\u00b0C)",
+                    "load_cache_ttl_minutes": "Load History Cache TTL (minutes)",
                     "battery_capacity": "Battery Capacity (kWh)",
                     "battery_rate_max": "Max Charge/Discharge Rate (kW)",
                     "inverter_limit": "Inverter Limit (kW)",
                     "reserve_soc": "Reserve SoC (%)",
+                    "round_trip_efficiency": "Round-Trip Efficiency (0.50\u20131.00)",
+                    "export_margin": "Export Price Margin ($/kWh)",
+                    "solver_time_budget": "LP Solver Time Budget (seconds)",
                     "import_price_entity": "Import Price Forecast Entity (e.g. Amber General)",
                     "export_price_entity": "Export Price Forecast Entity (e.g. Amber Feed-in)",
-                    "use_amber_express": "Use Amber Express nested array format",
+                    "use_amber_express": "Use Amber Express advanced pricing (if detailed sensors configured)",
                     "current_import_price_entity": "Import Price Entity (e.g. Amber Express General Price Detailed) [Optional - Only if Amber Express used]",
                     "current_export_price_entity": "Export Price Entity (e.g. Amber Express Feed-in Price Detailed) [Optional - Only if Amber Express used]",
                     "weather_entity": "Weather Entity",
                     "solcast_today_entity": "Solcast Forecast Today (sensor)",
-                    "solcast_tomorrow_entity": "Solcast Forecast Tomorrow (sensor)"
+                    "solcast_tomorrow_entity": "Solcast Forecast Tomorrow (sensor)",
+                    "acq_cost_override": "Override Acquisition Cost (one-shot)",
+                    "acq_cost_override_value": "Acquisition Cost Override Value ($/kWh)"
+                },
+                "data_description": {
+                    "load_today_entity": "Energy sensor (Wh or kWh). Accumulated amount over time.",
+                    "import_today_entity": "Energy sensor (Wh or kWh). Accumulated amount over time.",
+                    "export_today_entity": "Energy sensor (Wh or kWh). Accumulated amount over time.",
+                    "solcast_today_entity": "Energy sensor (Wh or kWh). Accumulated amount over time.",
+                    "solcast_tomorrow_entity": "Energy sensor (Wh or kWh). Accumulated amount over time.",
+                    "export_margin": "Minimum profit margin above acquisition cost required to discharge to the grid ($/kWh).",
+                    "solver_time_budget": "Maximum wall-clock time allowed per 5-minute LP/MIP optimization cycle (1\u201360 s, default 30 s)."
+                }
+            },
+            "cost_tracking": {
+                "title": "Cost Tracking Details (Optional)",
+                "description": "OPTIONAL: Extract continuous realtime cumulative costs natively from the grid volume via your retailer. WARNING: These sensors MUST be native Amber Express settled-price entities. Generic predictive pricing models will not map mathematically to past periods.",
+                "data": {
+                    "tracker_import_price": "Amber Express Grid Import Settled Price ($/kWh)",
+                    "tracker_export_price": "Amber Express Grid Export Settled Price ($/kWh)"
                 }
             },
             "control": {
@@ -113,8 +203,44 @@
                     "script_discharge": "Script: Discharge to Grid",
                     "script_discharge_stop": "Script: Stop Discharging",
                     "panel_admin_only": "Panel visible to admins only",
-                    "no_import_periods": "No-Import Periods (e.g. 15:00-21:00)"
+                    "no_import_periods": "No-Import Periods (e.g. 15:00-21:00)",
+                    "guard_renewables_threshold": "Guard: Renewables Threshold (%)",
+                    "guard_low_solar_threshold": "Guard: Low Solar Threshold (%)",
+                    "guard_peak_solar": "Guard: Peak Solar Reference (kWh)",
+                    "guard_trigger_mode": "Guard: Trigger Mode (OR/AND)",
+                    "guard_overnight_deadline": "Guard: Overnight Deadline",
+                    "guard_daytime_deadline": "Guard: Daytime Deadline",
+                    "spike_renewables_threshold": "Spike Guard: Max Credible Renewables (%)",
+                    "mirage_import_cap": "Spike Mirage: Import Price Cap ($/kWh)",
+                    "mirage_export_cap": "Spike Mirage: Export Price Cap ($/kWh)"
                 }
+            },
+            "pricing_mode": {
+                "title": "Pricing Mode",
+                "description": "Select how your electricity pricing is structured.",
+                "data": {
+                    "pricing_mode": "Pricing Mode"
+                }
+            },
+            "fixed_tou": {
+                "title": "Fixed Time-of-Use Schedule",
+                "description": "Configure your daily Fixed TOU rates and times. Use 24-hour HH:MM format for times.",
+                "data": {
+                    "fixed_tou_peak_start": "Peak Start Time (e.g. 16:00)",
+                    "fixed_tou_peak_end": "Peak End Time (e.g. 20:00)",
+                    "fixed_tou_peak_price": "Peak Price (c/kWh)",
+                    "fixed_tou_offpeak_start": "Off-Peak Start Time (e.g. 00:00)",
+                    "fixed_tou_offpeak_end": "Off-Peak End Time (e.g. 06:00)",
+                    "fixed_tou_offpeak_price": "Off-Peak Price (c/kWh)",
+                    "fixed_tou_shoulder_price": "Shoulder Price (c/kWh)"
+                }
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "hbc_solve_time": {
+                "name": "Solver Duration"
             }
         }
     }

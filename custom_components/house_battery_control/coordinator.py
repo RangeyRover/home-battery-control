@@ -7,12 +7,13 @@ from collections import deque
 from datetime import timedelta
 from typing import Any
 
-from homeassistant.core import HomeAssistant
-from homeassistant.helpers.event import async_track_state_change_event
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers.event import async_track_state_change_event, async_track_time_change
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
+from .acquisition_cost import update_acquisition_cost
 from .const import (
     CONF_BATTERY_CAPACITY,
     CONF_BATTERY_CHARGE_RATE_MAX,
@@ -21,10 +22,17 @@ from .const import (
     CONF_BATTERY_SOC_ENTITY,
     CONF_CURRENT_EXPORT_PRICE_ENTITY,
     CONF_CURRENT_IMPORT_PRICE_ENTITY,
+    CONF_EXPORT_MARGIN,
     CONF_EXPORT_PRICE_ENTITY,
     CONF_EXPORT_TODAY_ENTITY,
     CONF_GRID_ENTITY,
     CONF_GRID_POWER_INVERT,
+    CONF_GUARD_DAYTIME_DEADLINE,
+    CONF_GUARD_LOW_SOLAR_THRESHOLD,
+    CONF_GUARD_OVERNIGHT_DEADLINE,
+    CONF_GUARD_PEAK_SOLAR,
+    CONF_GUARD_RENEWABLES_THRESHOLD,
+    CONF_GUARD_TRIGGER_MODE,
     CONF_IMPORT_PRICE_ENTITY,
     CONF_IMPORT_TODAY_ENTITY,
     CONF_INVERTER_LIMIT_MAX,
@@ -37,17 +45,33 @@ from .const import (
     CONF_LOAD_TODAY_ENTITY,
     CONF_NO_IMPORT_PERIODS,
     CONF_OBSERVATION_MODE,
+    CONF_PRICING_MODE,
     CONF_RESERVE_SOC,
+    CONF_ROUND_TRIP_EFFICIENCY,
     CONF_SOLAR_ENTITY,
     CONF_SOLCAST_TODAY_ENTITY,
     CONF_SOLCAST_TOMORROW_ENTITY,
+    CONF_SOLVER_TIME_BUDGET,
+    CONF_SPIKE_RENEWABLES_THRESHOLD,
     CONF_USE_AMBER_EXPRESS,
     CONF_WEATHER_ENTITY,
+    DEFAULT_EXPORT_MARGIN,
+    DEFAULT_GUARD_DAYTIME_DEADLINE,
+    DEFAULT_GUARD_LOW_SOLAR_THRESHOLD,
+    DEFAULT_GUARD_OVERNIGHT_DEADLINE,
+    DEFAULT_GUARD_PEAK_SOLAR,
+    DEFAULT_GUARD_RENEWABLES_THRESHOLD,
+    DEFAULT_GUARD_TRIGGER_MODE,
     DEFAULT_LOAD_CACHE_TTL,
+    DEFAULT_ROUND_TRIP_EFFICIENCY,
     DEFAULT_SCAN_INTERVAL,
+    DEFAULT_SETTLEMENT_SECOND,
     DEFAULT_SOLCAST_TODAY,
     DEFAULT_SOLCAST_TOMORROW,
+    DEFAULT_SOLVER_TIME_BUDGET,
+    DEFAULT_SPIKE_RENEWABLES_THRESHOLD,
     DOMAIN,
+    PRICING_MODE_AMBER,
 )
 from .execute import PowerwallExecutor
 from .fsm.base import FSMContext, SolverInputs
@@ -59,7 +83,9 @@ from .fsm.lin_fsm import (
 from .load import LoadPredictor
 from .rates import RatesManager
 from .rates_predictor import SyntheticRatesPredictor
+from .renewables_guard import RenewablesGuard
 from .solar.solcast import SolcastSolar
+from .spike_credibility import pretreat_rates_timeline
 from .telemetry_tracker import TelemetryCostTracker
 from .weather import WeatherManager
 
@@ -94,6 +120,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
         self._costs_loaded = False
         self._last_saved_acquisition: float = 0.10
         self._last_update_time = None
+        self._last_acq_update_time = None
         self._last_grid_power = 0.0
         self._last_buy_price = 0.0
         self._last_sell_price = 0.0
@@ -102,13 +129,24 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
         self._solver_snapshot: dict | None = None
         self._state_transitions: deque = deque(maxlen=10)
         self._previous_state: str | None = None
+        self._solve_durations_24h: deque[float] = deque(maxlen=288)
 
         # Initialize Managers
+        use_amber_express = config.get(CONF_USE_AMBER_EXPRESS, False)
+
+        # Feature 058: When using Amber Express, prefer the CURRENT detailed entities (which contain advanced_price_predicted)
+        import_entity = config.get(CONF_CURRENT_IMPORT_PRICE_ENTITY) or config.get(CONF_IMPORT_PRICE_ENTITY, "") if use_amber_express else config.get(CONF_IMPORT_PRICE_ENTITY, "")
+        export_entity = config.get(CONF_CURRENT_EXPORT_PRICE_ENTITY) or config.get(CONF_EXPORT_PRICE_ENTITY, "") if use_amber_express else config.get(CONF_EXPORT_PRICE_ENTITY, "")
+
+        pricing_mode = config.get(CONF_PRICING_MODE, PRICING_MODE_AMBER)
+
         self.rates = RatesManager(
             hass,
-            config.get(CONF_IMPORT_PRICE_ENTITY, ""),
-            config.get(CONF_EXPORT_PRICE_ENTITY, ""),
-            use_amber_express=config.get(CONF_USE_AMBER_EXPRESS, False),
+            import_entity,
+            export_entity,
+            use_amber_express=use_amber_express,
+            pricing_mode=pricing_mode,
+            config=config,
         )
         self.weather = WeatherManager(hass, config.get(CONF_WEATHER_ENTITY, ""))
         self.load_predictor = LoadPredictor(hass)
@@ -137,6 +175,9 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
         self.fsm = LinearBatteryStateMachine()
         self.executor = PowerwallExecutor(hass, config)
 
+        # Feature 055: Low Renewables Guard (persisted across cycles for hysteresis)
+        self.renewables_guard = RenewablesGuard()
+
         # Set up state tracking for immediate FSM recalculation
         telemetry_entities = [
             self.config.get(CONF_BATTERY_SOC_ENTITY),
@@ -144,14 +185,24 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
             self.config.get(CONF_SOLAR_ENTITY),
             self.config.get(CONF_GRID_ENTITY),
             self.config.get(CONF_LOAD_TODAY_ENTITY),
+            self.config.get(CONF_CURRENT_IMPORT_PRICE_ENTITY),
+            self.config.get(CONF_CURRENT_EXPORT_PRICE_ENTITY),
+            self.config.get(CONF_IMPORT_PRICE_ENTITY),
+            self.config.get(CONF_EXPORT_PRICE_ENTITY),
         ]
 
-        self._tracked_entities = [entity for entity in telemetry_entities if entity]
+        self._unsub_listeners: list[Any] = []
+        self._tracked_entities = list(dict.fromkeys(entity for entity in telemetry_entities if entity))
 
         if self._tracked_entities:
-            async_track_state_change_event(
-                hass, self._tracked_entities, self._async_on_state_change
-            )
+            try:
+                self._unsub_listeners.append(
+                    async_track_state_change_event(
+                        hass, self._tracked_entities, self._async_on_state_change
+                    )
+                )
+            except AttributeError:
+                _LOGGER.debug("Skipping state listener registration on incomplete HomeAssistant mock")
 
     @property
     def cumulative_cost(self) -> float:
@@ -200,6 +251,29 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
         """Trigger an immediate plan update when a vital telemetry entity changes state."""
         await self.async_request_refresh()
 
+    @callback
+    def async_start_settlement_clock(self) -> None:
+        """Subscribe to 5-minute NEM settlement boundaries (:00:15, :05:15, ..., :55:15)."""
+        unsub = async_track_time_change(
+            self.hass,
+            self._async_on_settlement_tick,
+            minute=range(0, 60, 5),
+            second=DEFAULT_SETTLEMENT_SECOND,
+        )
+        self._unsub_listeners.append(unsub)
+
+    async def _async_on_settlement_tick(self, _now: Any) -> None:
+        """Trigger evaluation and active dispatch keepalive on each 5-minute settlement window."""
+        await self.async_request_refresh()
+
+    @callback
+    def async_unload(self) -> None:
+        """Unsubscribe all state-change and settlement-clock listeners."""
+        while self._unsub_listeners:
+            unsub = self._unsub_listeners.pop()
+            if callable(unsub):
+                unsub()
+
     def _get_sensor_value(self, entity_id: str) -> float:
         """Get float value from a sensor entity."""
         state = self.hass.states.get(entity_id)
@@ -207,10 +281,68 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
             _LOGGER.debug(f"Sensor {entity_id} is unavailable")
             return 0.0
         try:
-            return float(state.state)
+            val = float(state.state)
+            unit = state.attributes.get("unit_of_measurement")
+            if unit in ("W", "Wh"):
+                val = val / 1000.0
+            return val
         except (ValueError, TypeError):
             _LOGGER.error(f"Could not convert {entity_id} state '{state.state}' to float")
             return 0.0
+
+    def _is_sensor_available(self, entity_id: str) -> bool:
+        """Return True if entity_id is configured and has a valid numeric state."""
+        if not entity_id:
+            return False
+        state = self.hass.states.get(entity_id)
+        if state is None or state.state in ("unavailable", "unknown", ""):
+            return False
+        try:
+            float(state.state)
+            return True
+        except (ValueError, TypeError):
+            return False
+
+    def _update_dynamic_acquisition_cost(
+        self,
+        now: Any,
+        soc: float,
+        battery_p: float,
+        solar_p: float,
+        load_p: float,
+        grid_p: float,
+        current_price: float,
+    ) -> None:
+        """Update rolling energy-weighted acquisition cost from real charging telemetry (Feature 067)."""
+        prev_time = getattr(self, "_last_acq_update_time", None)
+        self._last_acq_update_time = now
+        if prev_time is None:
+            return
+
+        soc_entity = self.config.get(CONF_BATTERY_SOC_ENTITY, "")
+        batt_entity = self.config.get(CONF_BATTERY_POWER_ENTITY, "")
+        if not self._is_sensor_available(soc_entity) or not self._is_sensor_available(batt_entity):
+            return
+
+        grid_entity = self.config.get(CONF_GRID_ENTITY, "")
+        grid_kw: float | None = grid_p if self._is_sensor_available(grid_entity) else None
+
+        dt_seconds = (now - prev_time).total_seconds()
+        capacity = float(self.config.get(CONF_BATTERY_CAPACITY, 27.0))
+        rte = float(self.config.get(CONF_ROUND_TRIP_EFFICIENCY, DEFAULT_ROUND_TRIP_EFFICIENCY))
+
+        self.acquisition_cost = update_acquisition_cost(
+            current_acq_cost=self.acquisition_cost,
+            soc_pct=soc,
+            capacity_kwh=capacity,
+            battery_power_kw=battery_p,
+            solar_power_kw=solar_p,
+            load_power_kw=load_p,
+            import_price=current_price,
+            dt_seconds=dt_seconds,
+            round_trip_efficiency=rte,
+            grid_power_kw=grid_kw,
+        )
 
     def _build_sensor_diagnostics(self) -> list[dict[str, Any]]:
         """Build sensor availability report for API diagnostics (spec 2.4)."""
@@ -236,6 +368,128 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
             self, rates, solar_forecast, load_forecast, weather, current_soc, future_plan
         )
 
+    def _build_plan_matrix(self, resolution: str = "30min") -> dict[str, Any]:
+        """Build the plan matrix output using columnar arrays for payload reduction."""
+        table = self.data.get("plan", []) if self.data else []
+        if not table:
+            return {"columns": [], "rows": []}
+
+        if resolution == "30min":
+            import re
+            def parse_num(s):
+                if isinstance(s, (int, float)):
+                    return float(s)
+                m = re.search(r"[-+]?\d*\.\d+|\d+", str(s).replace("$", ""))
+                return float(m.group()) if m else 0.0
+
+            def avg_key(chunk, k):
+                return sum(parse_num(r.get(k, 0)) for r in chunk) / len(chunk)
+
+            def sum_key(chunk, k):
+                return sum(parse_num(r.get(k, 0)) for r in chunk)
+
+            def format_cost(val):
+                sign = "-$" if val < 0 else "$"
+                return f"{sign}{abs(val):.4f}"
+
+            chunks = []
+            current_chunk = []
+            for i, row in enumerate(table):
+                current_chunk.append(row)
+                time_str = row.get("Time", "")
+                is_boundary = time_str.endswith(":25") or time_str.endswith(":55")
+                is_last = i == len(table) - 1
+
+                if is_boundary or is_last:
+                    if not current_chunk:
+                        continue
+
+                    first = current_chunk[0]
+                    last = current_chunk[-1]
+
+                    state = "SELF_CONSUMPTION"
+                    limit = "0%"
+                    for r in current_chunk:
+                        if r.get("FSM State") == "CHARGE_GRID":
+                            state = "CHARGE_GRID"
+                            limit = r.get("Inverter Limit", "100%")
+                            break
+                        elif r.get("FSM State") == "DISCHARGE_GRID":
+                            state = "DISCHARGE_GRID"
+                            limit = r.get("Inverter Limit", "100%")
+                            break
+
+                    temp_val = "—" if first.get("Air Temp Forecast") == "—" else f"{avg_key(current_chunk, 'Air Temp Forecast'):.1f}°C"
+                    temp_delta_val = "—" if first.get("Temp Delta") == "—" else f"{avg_key(current_chunk, 'Temp Delta'):.1f}°C"
+
+                    agg_row = {
+                        "Time": first.get("Time", "—"),
+                        "Local Time": first.get("Local Time", "—"),
+                        "Import Rate": f"{avg_key(current_chunk, 'Import Rate'):.2f}",
+                        "Export Rate": f"{avg_key(current_chunk, 'Export Rate'):.2f}",
+                        "FSM State": state,
+                        "Inverter Limit": limit,
+                        "Net Grid": f"{avg_key(current_chunk, 'Net Grid'):.2f}",
+                        "PV Forecast": f"{avg_key(current_chunk, 'PV Forecast'):.2f}",
+                        "Load Forecast": f"{avg_key(current_chunk, 'Load Forecast'):.2f}",
+                        "Air Temp Forecast": temp_val,
+                        "Temp Delta": temp_delta_val,
+                        "Load Adj.": f"{avg_key(current_chunk, 'Load Adj.'):.2f}",
+                        "SoC Forecast": last.get("SoC Forecast", "—"),
+                        "Interval Cost": format_cost(sum_key(current_chunk, "Interval Cost")),
+                        "Cumul. Cost": last.get("Cumul. Cost", "—"),
+                        "Acq. Cost": format_cost(avg_key(current_chunk, "Acq. Cost")),
+                        "Synthetic": first.get("Synthetic", False),
+                    }
+                    chunks.append(agg_row)
+                    current_chunk = []
+            table = chunks
+
+        columns = list(table[0].keys())
+        rows = []
+        for row in table:
+            rows.append([row.get(col, "—") for col in columns])
+
+        return {"columns": columns, "rows": rows}
+
+    def _build_telemetry_payload(self) -> dict[str, Any]:
+        """Build the lightweight telemetry payload for continuous background polling."""
+        if not self.data:
+            return {}
+
+        return {
+            "soc": self.data.get("soc", 0.0),
+            "solar_power": self.data.get("solar_power", 0.0),
+            "grid_power": self.data.get("grid_power", 0.0),
+            "battery_power": self.data.get("battery_power", 0.0),
+            "load_power": self.data.get("load_power", 0.0),
+            "state": self.data.get("state", "UNKNOWN"),
+            "reason": self.data.get("reason", ""),
+            "limit_kw": self.data.get("limit_kw", 0.0),
+            "target_soc": self.data.get("target_soc"),
+            "acquisition_cost": self.data.get("acquisition_cost", 0.0),
+            "cumulative_cost": self.data.get("cumulative_cost", 0.0),
+            "current_price": self.data.get("current_price", 0.0),
+            "last_update": self.data.get("last_update"),
+            "solver_stats": self.data.get("solver_stats"),
+            "solve_seconds_max_24h": self.data.get("solve_seconds_max_24h"),
+            "observation_mode": self.data.get("observation_mode", False),
+            "no_import_periods": self.data.get("no_import_periods", ""),
+            "renewables_guard_active": self.data.get("renewables_guard_active", False),
+            "renewables_avg": self.data.get("renewables_avg"),
+            "guard_triggers": self.data.get("guard_triggers", []),
+        }
+
+    def _resolve_deadlines_to_steps(
+        self, deadlines: list[str], rates_timeline: list[dict[str, Any]]
+    ) -> list[int]:
+        """Resolve HH:MM deadlines into solver step indices."""
+        return self.renewables_guard.resolve_deadline_steps(
+            rates=rates_timeline,
+            deadlines=deadlines,
+            base_time=rates_timeline[0]["start"],
+        )
+
     def _build_solver_inputs(
         self,
         rates_list: list[Any],
@@ -243,6 +497,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
         forecast_solar: list[Any],
         current_price: float,
         current_export_price: float,
+        guard_deadline_steps: list[int] | None = None,
     ) -> SolverInputs:
         n = len(rates_list) if rates_list else 288
 
@@ -334,6 +589,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
             load_kwh=load_kwh,
             pv_kwh=pv_kwh,
             no_import_steps=no_import_steps,
+            guard_deadline_steps=guard_deadline_steps,
         )
 
     async def _async_update_data(self) -> dict[str, Any]:
@@ -349,6 +605,62 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                 await self.weather.async_update()
             except Exception as e:
                 _LOGGER.warning("Weather plugin not ready on boot: %s", e)
+
+            # Feature 066: Pre-treat raw forecast timeline for spike credibility
+            rates_timeline = pretreat_rates_timeline(
+                self.rates.get_rates(),
+                now=dt_util.utcnow(),
+                config=self.config,
+            )
+
+            # Feature 055: Evaluate Low Renewables Guard
+            guard_deadline_steps: list[int] | None = None
+            try:
+                # Uses pre-treated rates_timeline computed above
+                # Read Solcast tomorrow value for solar condition
+                solcast_tomorrow = self._get_sensor_value(
+                    self.config.get(CONF_SOLCAST_TOMORROW_ENTITY, DEFAULT_SOLCAST_TOMORROW)
+                )
+                # Feature 056: Read Solcast today value for today solar condition
+                solcast_today = self._get_sensor_value(
+                    self.config.get(CONF_SOLCAST_TODAY_ENTITY, DEFAULT_SOLCAST_TODAY)
+                )
+                guard_active = self.renewables_guard.evaluate(
+                    rates=rates_timeline,
+                    solcast_tomorrow=solcast_tomorrow,
+                    trigger_mode=self.config.get(CONF_GUARD_TRIGGER_MODE, DEFAULT_GUARD_TRIGGER_MODE),
+                    renewables_threshold=float(self.config.get(CONF_GUARD_RENEWABLES_THRESHOLD, DEFAULT_GUARD_RENEWABLES_THRESHOLD)),
+                    solcast_threshold=float(self.config.get(CONF_GUARD_LOW_SOLAR_THRESHOLD, DEFAULT_GUARD_LOW_SOLAR_THRESHOLD)),
+                    peak_solar=float(self.config.get(CONF_GUARD_PEAK_SOLAR, DEFAULT_GUARD_PEAK_SOLAR)),
+                    solcast_today=solcast_today,
+                    spike_renewables_threshold=float(
+                        self.config.get(
+                            CONF_SPIKE_RENEWABLES_THRESHOLD,
+                            DEFAULT_SPIKE_RENEWABLES_THRESHOLD,
+                        )
+                    ),
+                )
+                if guard_active and rates_timeline:
+                    spike_only = bool(
+                        getattr(self.renewables_guard, "spike_triggered", False)
+                        and not getattr(self.renewables_guard, "low_energy_triggered", True)
+                    )
+                    if spike_only:
+                        deadlines = [
+                            self.config.get(CONF_GUARD_DAYTIME_DEADLINE, DEFAULT_GUARD_DAYTIME_DEADLINE),
+                        ]
+                    else:
+                        deadlines = [
+                            self.config.get(CONF_GUARD_OVERNIGHT_DEADLINE, DEFAULT_GUARD_OVERNIGHT_DEADLINE),
+                            self.config.get(CONF_GUARD_DAYTIME_DEADLINE, DEFAULT_GUARD_DAYTIME_DEADLINE),
+                        ]
+                    guard_deadline_steps = self._resolve_deadlines_to_steps(
+                        deadlines, rates_timeline
+                    )
+                    if not guard_deadline_steps:
+                        guard_deadline_steps = None
+            except Exception as e:
+                _LOGGER.warning("Renewables guard evaluation failed: %s", e)
 
             # Fetch Current Telemetry with Inversion Logic
             soc = self._get_sensor_value(self.config.get(CONF_BATTERY_SOC_ENTITY, ""))
@@ -404,7 +716,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                 _LOGGER.error("Failed to generate synthetic outlook: %s", e)
 
             # Predict Load
-            start_time = self.rates.get_rates()[0]["start"] if self.rates.get_rates() else None
+            start_time = rates_timeline[0]["start"] if rates_timeline else None
             if not start_time:
                 start_time = dt_util.now()
 
@@ -423,7 +735,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
 
             # Align Solar Forecast to Rates Timeline
             from .context_builder import align_forecasts
-            rates_timeline = self.rates.get_rates()
+            # Reuse pre-treated rates_timeline (Feature 066)
             extended_rates_timeline = list(rates_timeline)
 
             if synthetic_pricing_curve and extended_rates_timeline:
@@ -448,17 +760,36 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
             aligned_solar, load_forecast = align_forecasts(extended_rates_timeline, solar_forecast, load_forecast)
 
                 # Build FSM context and run decision logic
-            current_import_entity = self.config.get(CONF_CURRENT_IMPORT_PRICE_ENTITY)
-            if current_import_entity:
-                current_price = self._get_sensor_value(current_import_entity)
-            else:
-                current_price = self.rates.get_import_price_at(dt_util.now())
+            from .const import PRICING_MODE_AMBER, PRICING_MODE_FIXED_TOU
+            pricing_mode = self.config.get(CONF_PRICING_MODE, PRICING_MODE_AMBER)
 
-            current_export_entity = self.config.get(CONF_CURRENT_EXPORT_PRICE_ENTITY)
-            if current_export_entity:
-                current_export_price = self._get_sensor_value(current_export_entity)
-            else:
+            if pricing_mode == PRICING_MODE_FIXED_TOU:
+                current_price = self.rates.get_import_price_at(dt_util.now())
                 current_export_price = self.rates.get_export_price_at(dt_util.now())
+            else:
+                current_import_entity = self.config.get(CONF_CURRENT_IMPORT_PRICE_ENTITY)
+                if current_import_entity:
+                    current_price = self._get_sensor_value(current_import_entity)
+                else:
+                    current_price = self.rates.get_import_price_at(dt_util.now())
+
+                current_export_entity = self.config.get(CONF_CURRENT_EXPORT_PRICE_ENTITY)
+                if current_export_entity:
+                    current_export_price = self._get_sensor_value(current_export_entity)
+                else:
+                    current_export_price = self.rates.get_export_price_at(dt_util.now())
+
+            # Feature 067: Update rolling acquisition cost from observed charging telemetry
+            # strictly BEFORE building FSMContext so the solver sees the live cost basis.
+            self._update_dynamic_acquisition_cost(
+                now=dt_util.utcnow(),
+                soc=soc,
+                battery_p=battery_p,
+                solar_p=solar_p,
+                load_p=load_p,
+                grid_p=grid_p,
+                current_price=current_price,
+            )
 
             fsm_context = FSMContext(
                 soc=soc,
@@ -475,6 +806,10 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                     "inverter_limit": self.config.get(CONF_INVERTER_LIMIT_MAX, 10.0),
                     "reserve_soc": self.config.get(CONF_RESERVE_SOC, 0.0),
                     "no_import_periods": self.config.get(CONF_NO_IMPORT_PERIODS, ""),
+                    "export_margin": float(self.config.get(CONF_EXPORT_MARGIN, DEFAULT_EXPORT_MARGIN)),
+                    "round_trip_efficiency": float(self.config.get(CONF_ROUND_TRIP_EFFICIENCY, DEFAULT_ROUND_TRIP_EFFICIENCY)),
+                    "solver_time_budget": float(self.config.get(CONF_SOLVER_TIME_BUDGET, DEFAULT_SOLVER_TIME_BUDGET)),
+                    "guard_target_soc": float(getattr(self.renewables_guard, "target_soc", 100.0)),
                 },
                 acquisition_cost=self.acquisition_cost,
                 cumulative_cost=self.cumulative_cost,
@@ -485,12 +820,35 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                     forecast_solar=aligned_solar,
                     current_price=current_price,
                     current_export_price=current_export_price,
+                    guard_deadline_steps=guard_deadline_steps,
                 ),
             )
             # Run decision logic in background thread
             fsm_result = await self.hass.async_add_executor_job(
                 self.fsm.calculate_next_state, fsm_context
             )
+
+            if not hasattr(self, "_solve_durations_24h"):
+                self._solve_durations_24h = deque(maxlen=288)
+            solver_stats = getattr(fsm_result, "solver_stats", None)
+            solve_seconds_max_24h = None
+            if isinstance(solver_stats, dict):
+                solve_sec = float(solver_stats.get("solve_seconds", 0.0))
+                budget_sec = float(solver_stats.get("budget_seconds", DEFAULT_SOLVER_TIME_BUDGET))
+                outcome = solver_stats.get("outcome", "optimal")
+                self._solve_durations_24h.append(solve_sec)
+                solve_seconds_max_24h = round(max(self._solve_durations_24h), 4)
+                if solve_sec >= 0.8 * budget_sec or outcome != "optimal":
+                    _LOGGER.warning(
+                        "HBC LP solver diagnostic: outcome=%s solve_seconds=%.3fs budget=%.1fs passes=%s detail=%s",
+                        outcome,
+                        solve_sec,
+                        budget_sec,
+                        solver_stats.get("passes"),
+                        solver_stats.get("detail", ""),
+                    )
+            elif self._solve_durations_24h:
+                solve_seconds_max_24h = round(max(self._solve_durations_24h), 4)
 
             # --- Feature 027: Capture solver snapshot for debug replay ---
             si = fsm_context.solver_inputs
@@ -516,6 +874,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                     "state": fsm_result.state,
                     "limit_kw": fsm_result.limit_kw,
                     "target_soc": getattr(fsm_result, "target_soc", None),
+                    "solver_stats": solver_stats,
                 },
             }
             self._solver_snapshot = snapshot
@@ -540,7 +899,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
             self._last_update_time = now
             self._last_grid_power = grid_p
 
-            rates_list = self.rates.get_rates()
+            rates_list = rates_timeline
             if rates_list:
                 price = rates_list[0].get("import_price", rates_list[0].get("price", 0.0))
                 export_price = rates_list[0].get("export_price", price * 0.8)
@@ -582,6 +941,7 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                 "current_price": current_price,
                 "current_export_price": current_export_price,
                 "rates": self.rates.get_rates(),
+                "rates": rates_timeline,
                 "weather": self.weather.get_forecast(),
                 "solar_forecast": solar_forecast,
                 "load_forecast": load_forecast,
@@ -627,6 +987,13 @@ class HBCDataUpdateCoordinator(DataUpdateCoordinator):
                 "synthetic_pricing_curve": synthetic_pricing_curve,
                 "synthetic_export_curve": synthetic_export_curve,
                 "synthetic_load_curve": synthetic_load_curve,
+                # Feature 055: Low Renewables Guard
+                "renewables_guard_active": self.renewables_guard.is_active,
+                "renewables_avg": self.renewables_guard.renewables_avg,
+                "guard_triggers": list(self.renewables_guard.trigger_reasons),
+                # Feature 063 US4: Solver Telemetry
+                "solver_stats": solver_stats,
+                "solve_seconds_max_24h": solve_seconds_max_24h,
             }
         except Exception as err:
             raise UpdateFailed(f"Error in HBC update cycle: {err}")

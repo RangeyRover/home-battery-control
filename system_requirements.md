@@ -36,6 +36,7 @@ The panel is composed of three primary LitElement Web Components:
 #### 2.2.2. Web Extensibility Elements
 - **Table Column Toggling**: Users can dynamically filter or hide irrelevant columns from the 24-hour plan view. This boolean visibility array is implicitly persisted via the browser's `localStorage` to survive refreshes.
 - **Dynamic Cost Formatting**: In dense tabular arrays displaying `$c/kWh`, single-digit currency metrics are serialized using a specific 4-character formatting logic allowing sub-cent rendering (e.g. `$1.23.4`), ensuring visually tight grid aesthetics without expanding horizontal table limits.
+- **Semantic Cost & Tariff Color Coding**: Both `<hbc-plan-table-lite>` and `<hbc-plan-table>` apply financial-impact color classes across `5min` and `30min` views: `Cost` renders green (`.val-credit`) when `< -$0.0005` (net bill credit / earnings), red/coral (`.val-cost`) when `> +$0.0005` (net bill expense or negative-FiT export penalty), and muted neutral (`.val-neutral`) at zero; `Export` renders red/coral when `< 0` (solar-sponge penalty where exporting costs money) and green when `> 0` (feed-in reward); `Import` renders green when `< 0` (paid to import). Both diagnostic plan interval costs (with rounded minute durations so `299s` `:25/:55` intervals evaluate as `5` minutes) and live `TelemetryCostTracker` ticks follow the exact bill-impact formula `(import_kwh * import_price) - (export_kwh * export_price)`.
 - **Collapsible Sensor Status**: The explicit diagnostics list is capable of minimizing to free up vertical real estate, with its expanded/collapsed boolean firmly tracked via `localStorage`.
 
 ### 2.3. Web API Endpoints
@@ -114,10 +115,10 @@ All sensor inputs are selectable via the Home Assistant UI (Config Flow).
 
 #### 3.6. Control Entities (Writable — Optional)
 The integration maps logical FSM states to four explicit Home Assistant script entities. All are optional. If not configured, the system runs in observation mode.
-- **Charge Battery Script**: Called to initiate forced charging from the grid.
-- **Charge Stop Script**: Called to stop forced charging.
-- **Discharge Battery Script**: Called to initiate forced discharging.
-- **Discharge Stop Script**: Called to stop forced discharging.
+- **Charge Battery Script**: Called to initiate forced charging from the grid, and re-invoked once per 5-minute NEM settlement block (`:00, :05, ..., :55`, triggered on Amber tariff arrival and guaranteed by a `:XX:15` settlement clock tick) while `CHARGE_GRID` remains active so timed local battery dispatches (e.g. `600s` duration) never expire mid-session, while suppressing intra-block duplicate calls from rapid telemetry updates.
+- **Charge Stop Script**: Called once (transition-aware) when exiting `CHARGE_GRID` into `SELF_CONSUMPTION`, `ERROR`, or `DISCHARGE_GRID` (awaited with a bounded timeout before starting `DISCHARGE_GRID`). Never repeated across idle settlement blocks.
+- **Discharge Battery Script**: Called to initiate forced discharging/export, and re-invoked once per 5-minute NEM settlement block (`:00, :05, ..., :55`) while `DISCHARGE_GRID` remains active to renew timed local dispatches.
+- **Discharge Stop Script**: Called once (transition-aware) when exiting `DISCHARGE_GRID` into `SELF_CONSUMPTION`, `ERROR`, or `CHARGE_GRID` (awaited with a bounded timeout before starting `CHARGE_GRID`). Never repeated across idle settlement blocks.
 - **No-Import Periods**: Users can string-define restricted periods (e.g., `15:00-21:00`). During these times, the LP solver is mathematically forced (by bounding `grid_import_kw = 0.0`) to avoid grid imports, bypassing all arbitrage charging logic.
 
 #### 3.7. System Constants (Calibration)
@@ -148,7 +149,14 @@ The system calculates the required charging mathematics by computing optimizatio
 - Solcast provides energy-accumulated summaries by half-hour. The `SolcastSolar` manager forces linear interpolation over these spans, dividing total kWh into granular kW rates mapped purely to exact 5-minute `periodEnd` boundaries.
 
 ### 4.4. Amber Tariff Interpolation
-- Amber Electric provides prices primarily in 30-minute blocks (but occasionally 5-minute blocks). The `RatesManager` splits the forecast arrays, guarantees discrete lists for `import` and `export` rates, and aligns any 30-minute rate block repetitively across the six matching 5-minute spans in the FSM array to guarantee temporal sync.
+- Amber Electric provides prices primarily in 30-minute blocks (but occasionally 5-minute blocks). The `RatesManager` splits the forecast arrays, guarantees discrete lists for `import` and `export` rates (using unbiased `advanced_price_predicted.predicted` without `.high` tail-risk inflation), preserves per-interval `renewables` %, and aligns any 30-minute rate block repetitively across the six matching 5-minute spans in the FSM array to guarantee temporal sync. Historical 24h–48h analog price curves (`SyntheticRatesPredictor`) aggregate via `median` to suppress single-day spike outliers.
+
+### 4.5. Upstream Spike Credibility Pre-Treatment & Renewables Guard
+- Before constructing `SolverInputs` or evaluating `RenewablesGuard` (leaving `lin_fsm.py` completely unmodified), `spike_credibility.pretreat_rates_timeline` classifies each 5-minute interval into three deterministic states:
+  1. **`NEAR_REALTIME` (`lead_mins <= 30` or `renewables is None`)**: Passes raw `import_price`, `export_price`, and `spike` uncapped (`AEMO P5MIN` dispatch window).
+  2. **`MIRAGE_CLAMPED` (`lead_mins > 30` and `renewables > spike_renewables_threshold`, default `25.0%`)**: Clamps speculative spikes to `min(import_price, mirage_import_cap)` (`$0.60/kWh` default) and `min(export_price, mirage_export_cap)` (`$0.35/kWh` default) and clears `spike = False`.
+  3. **`CREDIBLE_SCARCITY` (`lead_mins > 30` and `renewables <= spike_renewables_threshold`)**: Weights spike excess above the mirage caps by empirical realization probability (`0.70` for `<= 6h`, `0.40` for `> 6h`, saturation-capped at `$1.50` import / `$1.20` export) and preserves `spike = True`.
+- `RenewablesGuard` enforces `100%` SoC deadlines when either low-energy conditions (`12h` mean renewables `<= 30%` / low Solcast Today or Tomorrow per `OR`/`AND` mode) OR a credible scarcity `spike` (`renewables <= spike_renewables_threshold` or `renewables is None`) occurs within the upcoming `12h` window.
 
 ## 5. Technical Constraints
 -   **Platform**: Python 3.12+ (Home Assistant environment).

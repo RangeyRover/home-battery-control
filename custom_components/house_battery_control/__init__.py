@@ -14,8 +14,11 @@ from .const import CONF_PANEL_ADMIN_ONLY, DEFAULT_PANEL_ADMIN_ONLY, DOMAIN
 from .coordinator import HBCDataUpdateCoordinator
 from .telemetry_tracker import TelemetryCostTracker
 from .web import (
+    HBCApiOutlookView,
     HBCApiPingView,
+    HBCApiPlanView,
     HBCApiStatusView,
+    HBCApiTelemetryView,
     HBCConfigYamlView,
     HBCDashboardView,
     HBCLoadHistoryView,
@@ -45,6 +48,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     # Perform first refresh
     await coordinator.async_config_entry_first_refresh()
+    coordinator.async_start_settlement_clock()
 
     hass.data.setdefault(DOMAIN, {})
     hass.data[DOMAIN][entry.entry_id] = {
@@ -67,6 +71,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # Register API views (consumed by panel JS)
     hass.http.register_view(HBCApiStatusView())
     hass.http.register_view(HBCApiPingView())
+    hass.http.register_view(HBCApiTelemetryView())
+    hass.http.register_view(HBCApiPlanView())
+    hass.http.register_view(HBCApiOutlookView())
     hass.http.register_view(HBCConfigYamlView())
     hass.http.register_view(HBCLoadHistoryView())
     hass.http.register_view(HBCSyntheticOutlookView())
@@ -84,6 +91,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             async_register_built_in_panel,
         )
 
+        # Production panel (Spec 050)
         async_register_built_in_panel(
             hass,
             component_name="custom",
@@ -93,8 +101,24 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             require_admin=entry.data.get(CONF_PANEL_ADMIN_ONLY, DEFAULT_PANEL_ADMIN_ONLY),
             config={
                 "_panel_custom": {
+                    "name": "hbc-panel-lite",
+                    "module_url": "/hbc/frontend/hbc-panel-lite.js?v=58",
+                }
+            },
+        )
+
+        # Legacy Debug panel (Spec 050)
+        async_register_built_in_panel(
+            hass,
+            component_name="custom",
+            sidebar_title="HBC Debug",
+            sidebar_icon="mdi:bug",
+            frontend_url_path="hbc-debug",
+            require_admin=entry.data.get(CONF_PANEL_ADMIN_ONLY, DEFAULT_PANEL_ADMIN_ONLY),
+            config={
+                "_panel_custom": {
                     "name": "hbc-panel",
-                    "module_url": "/hbc/frontend/hbc-panel.js?v=55",
+                    "module_url": "/hbc/frontend/hbc-panel.js?v=58",
                 }
             },
         )
@@ -106,9 +130,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry."""
-    tracker = hass.data[DOMAIN].get(entry.entry_id, {}).get("tracker")
+    entry_data = hass.data[DOMAIN].get(entry.entry_id, {})
+    tracker = entry_data.get("tracker")
     if tracker:
         tracker.async_unload()
+    coordinator = entry_data.get("coordinator")
+    if coordinator and hasattr(coordinator, "async_unload"):
+        coordinator.async_unload()
 
     if unload_ok := await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
         hass.data[DOMAIN].pop(entry.entry_id)

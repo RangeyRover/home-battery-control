@@ -68,10 +68,22 @@ def test_platforms_includes_sensor():
 def test_web_views_importable():
     """All web view classes must be importable from __init__."""
     from custom_components.house_battery_control import (  # noqa: F401
+        HBCApiOutlookView,
         HBCApiPingView,
+        HBCApiPlanView,
         HBCApiStatusView,
+        HBCApiTelemetryView,
         HBCDashboardView,
     )
+
+def test_init_registers_both_panels():
+    """Verify __init__.py contains calls to register both hbc-panel and hbc-debug."""
+    from custom_components.house_battery_control import __file__
+
+    content = Path(__file__).read_text(encoding="utf-8")
+    assert "frontend_url_path=\"hbc-panel\"" in content
+    assert "frontend_url_path=\"hbc-debug\"" in content
+    assert "hbc-panel-lite.js" in content
 
 
 def test_panel_admin_only_constant_exists():
@@ -83,3 +95,18 @@ def test_panel_admin_only_constant_exists():
 
     assert isinstance(CONF_PANEL_ADMIN_ONLY, str)
     assert DEFAULT_PANEL_ADMIN_ONLY is True
+
+
+
+def test_panel_cache_bust_v58_and_dashboard_solver_card():
+    """Verify ?v=58 cache-bust on panel registrations and Solver card in hbc-dashboard.js."""
+    from custom_components.house_battery_control import FRONTEND_DIR, __file__
+
+    init_content = Path(__file__).read_text(encoding="utf-8")
+    assert "/hbc/frontend/hbc-panel.js?v=58" in init_content
+    assert "/hbc/frontend/hbc-panel-lite.js?v=58" in init_content
+
+    dash_content = (FRONTEND_DIR / "hbc-dashboard.js").read_text(encoding="utf-8")
+    assert "solver_stats" in dash_content
+    assert "solve_seconds_max_24h" in dash_content
+    assert "Solver" in dash_content
